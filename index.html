@@ -330,6 +330,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <button class="ntab" data-v="timeline">📅 Timeline</button>
   <button class="ntab" data-v="deadlines">⏱ Deadlines</button>
   <button class="ntab" data-v="console">☰ My Console <span class="badge-n" id="consBadge">0</span></button>
+  <button class="ntab" data-v="learn">🎓 Internships &amp; Courses</button>
 </div></nav>
 
 <div class="wrap">
@@ -515,6 +516,13 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <div class="sect-h"><h2 style="font-size:15px">Tracked events</h2><span class="sub">set a status on any event card to pin it here</span></div>
   <input class="vq" data-vq="console" placeholder="🔍  Filter your tracked events — topic, country, month…">
   <div class="egrid" id="consGrid"></div>
+</div>
+
+<!-- ═══════════ INTERNSHIPS & COURSES ═══════════ -->
+<div class="view" id="v-learn">
+  <div class="sect-h"><h2>Internships &amp; courses</h2><span class="sub">Private deck — internships &amp; learning in naval architecture, shipbuilding, ocean &amp; offshore engineering, with a UAE focus. Verify every posting on its official page before applying.</span></div>
+  <input class="vq" data-vq="learn" placeholder="🔍  Filter — company, country, topic, 'UAE', 'free', 'online', 'India'…">
+  <div id="learnWrap"></div>
 </div>
 
 </div><!-- /wrap -->
@@ -1156,7 +1164,7 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));refreshBadges();if(t
 const trackedIds=()=>[...new Set([...Object.keys(S.st),...Object.keys(S.notes)])].filter(id=>S.st[id]||S.notes[id]);
 
 const F={q:"",type:"all",field:"all",region:"all",year:"all",mode:"all",free:false,past:false,dl:false,group:"date",sort:"date"};
-const VQ={hack:"",comp:"",india:"",console:""}; /* per-tab search queries */
+const VQ={hack:"",comp:"",india:"",console:"",learn:""}; /* per-tab search queries */
 
 /* ── render helpers ── */
 function cdownHtml(e){
@@ -1262,6 +1270,58 @@ function applySort(list){
   if(F.sort==="free")return sortByDate(list).sort((a,b)=>(b.free?1:0)-(a.free?1:0));
   return sortByDate(list);
 }
+/* ── INTERNSHIPS & COURSES (Sreerag-only app) ── */
+const LEARN=[
+ {k:"intern",loc:"UAE",name:"ADNOC Internship Program",org:"ADNOC Group (Offshore · L&S · Drilling)",where:"Abu Dhabi, UAE",tag:"🇦🇪 UAE",when:"Rolling — apply via ADNOC careers portal",what:"University internship across the ADNOC group — marine engineering is a listed major.",desc:"Hands-on placements across ADNOC companies incl. offshore, logistics & shipping and drilling. Note: many roles prioritise UAE nationals — check eligibility per posting.",link:"https://jobs.adnoc.ae/us/en/Internship-program"},
+ {k:"intern",loc:"UAE",name:"AD Ports Group — Early Careers",org:"AD Ports Group",where:"Abu Dhabi, UAE",tag:"🇦🇪 UAE",when:"Apply via careers portal",what:"Ports, maritime & logistics graduate / internship pathways.",desc:"One of the region's largest ports & maritime operators (Maritime & Shipping, SAFEEN, ports & terminals). Graduate and internship / Tamheer programmes — apply through the careers site.",link:"https://www.adportsgroup.com/en/careers"},
+ {k:"intern",loc:"UAE",name:"DP World — Internships & Graduate Programme",org:"DP World",where:"Dubai, UAE (global)",tag:"🇦🇪 UAE · global",when:"Apply via careers portal",what:"Ports, logistics & marine-services internships worldwide, HQ in Dubai.",desc:"Global ports & logistics group headquartered in Dubai — internships and graduate schemes across engineering, operations and marine services.",link:"https://www.dpworld.com/careers"},
+ {k:"intern",loc:"UAE",name:"Drydocks World — Dubai",org:"Drydocks World (DP World)",where:"Dubai, UAE",tag:"🇦🇪 UAE",when:"Enquire via careers / HR page",what:"Ship repair, conversion & offshore newbuilding yard — superb naval-arch exposure.",desc:"One of the Middle East's largest ship-repair and offshore fabrication yards. No standing student programme was found — approach the careers/HR page for trainee & internship openings.",link:"https://www.google.com/search?q=Drydocks+World+Dubai+careers+internship"},
+ {k:"intern",loc:"UAE",name:"NMDC Energy / National Marine Dredging",org:"NMDC Group",where:"Abu Dhabi, UAE",tag:"🇦🇪 UAE",when:"Enquire via careers page",what:"Marine construction, dredging & offshore EPC — offshore-structures exposure.",desc:"A major Abu Dhabi marine & offshore EPC and dredging contractor. Most engineering listings want experience, so target graduate/trainee openings on its portal.",link:"https://www.google.com/search?q=NMDC+Energy+careers+graduate+trainee"},
+ {k:"intern",loc:"UAE",name:"Lamprell — Graduate & Trainee",org:"Lamprell (Sharjah / Hamriyah)",where:"Sharjah & Hamriyah, UAE",tag:"🇦🇪 UAE",when:"Enquire via careers page",what:"Offshore rig & renewables fabrication — structures & yard engineering.",desc:"Builds offshore jackup rigs, platforms and renewables structures. Check its careers page for graduate and trainee engineering intakes.",link:"https://www.google.com/search?q=Lamprell+careers+graduate+trainee"},
+ {k:"intern",loc:"UAE",name:"TechnipFMC — Intern / Apprentice (Field Services)",org:"TechnipFMC",where:"Abu Dhabi, UAE",tag:"🇦🇪 UAE",when:"Apply via TechnipFMC careers",what:"Subsea & offshore energy intern / apprentice roles in Abu Dhabi.",desc:"Global subsea & offshore energy contractor; has posted intern/apprentice Field Services roles in Abu Dhabi. Verify current openings on the careers site.",link:"https://careers.technipfmc.com"},
+ {k:"intern",loc:"UAE",name:"DNV Maritime — Internships",org:"DNV (Classification)",where:"Dubai / Abu Dhabi, UAE (+ global)",tag:"🇦🇪 UAE · global",when:"Summer & winter intakes",what:"Classification & survey internships; naval architecture is a preferred major.",desc:"DNV runs recurring maritime internships (fleet-in-service surveying, approval engineering). The Dubai office has trainee roles (often UAE nationals); the global programme has summer/winter intern intakes.",link:"https://jobs.dnv.com"},
+ {k:"intern",loc:"UAE",name:"ABS — Early Careers & Internships",org:"American Bureau of Shipping",where:"Dubai, UAE (+ Houston programme)",tag:"🇦🇪 UAE · global",when:"Winter (Jan–Feb) & summer (May–Aug)",what:"Flagship internship for naval-architecture & ocean-engineering students.",desc:"ABS has a Dubai regional office and a highly-ranked internship programme (HQ Houston) for naval-arch / ocean-eng students; housing & travel covered for non-local US interns. Needs roughly 3rd-year standing.",link:"https://www.google.com/search?q=ABS+eagle+internship+early+careers+naval+architecture"},
+ {k:"intern",loc:"UAE",name:"Bureau Veritas — Marine & Offshore Internship",org:"Bureau Veritas (Classification)",where:"Dubai, UAE (+ global offices)",tag:"🇦🇪 UAE · global",when:"Summer intakes",what:"Ship classification, equipment certification & offshore inspection.",desc:"BV has posted summer internships for 3rd/4th-year naval-architecture students covering ship classification, certification and offshore-installation verification; Dubai is a regional hub.",link:"https://careers.bureauveritas.com"},
+ {k:"intern",loc:"Global",name:"MARIN — Internships & Graduation Projects",org:"MARIN (Maritime Research Institute Netherlands)",where:"Wageningen, Netherlands",tag:"🌐 Global",when:"Apply via careers page",what:"Hydrodynamics & model-testing internships / thesis projects — top-tier for naval arch.",desc:"World-leading maritime research institute (towing tanks, CFD, seakeeping). Offers internships and graduation/thesis assignments — gold-standard naval-architecture research experience.",link:"https://www.google.com/search?q=MARIN+Wageningen+internship+graduation+assignment"},
+ {k:"intern",loc:"Global",name:"Lloyd's Register — Graduate & Student Schemes",org:"Lloyd's Register (Classification)",where:"UK / global",tag:"🌐 Global",when:"Apply via careers page",what:"Classification & marine-assurance graduate / intern pathways.",desc:"Major classification society with graduate and student placement schemes in marine & offshore. Check its careers portal for current intern/graduate roles.",link:"https://www.google.com/search?q=Lloyd%27s+Register+graduate+scheme+marine+internship"},
+ {k:"intern",loc:"India",name:"Indian Register of Shipping (IRClass) — Trainee / Intern",org:"IRClass",where:"Mumbai & India-wide",tag:"🇮🇳 India",when:"Apply via careers page",what:"Classification & survey internships / graduate-trainee in India.",desc:"India's classification society — internships and graduate-trainee surveyor roles in ship & offshore classification. Directly relevant to an Indian naval-architecture student.",link:"https://www.google.com/search?q=Indian+Register+of+Shipping+IRClass+internship+trainee"},
+ {k:"intern",loc:"India",name:"Indian Shipyards — Internships & Apprenticeships",org:"Cochin Shipyard · Mazagon Dock · GRSE · Hindustan Shipyard · L&T",where:"India",tag:"🇮🇳 India",when:"Seasonal intern & apprenticeship notices",what:"Vocational training, internships & apprenticeships at India's shipbuilders.",desc:"India's shipbuilding PSUs and L&T run internship / vocational-training and apprenticeship schemes — a strong, accessible route for IMU students.",link:"https://www.google.com/search?q=Cochin+Shipyard+Mazagon+Dock+GRSE+internship+apprenticeship+naval+architecture"},
+ {k:"intern",loc:"Global",name:"Where to find more — job & internship portals",org:"Bayt · NaukriGulf · GulfTalent · LinkedIn · Handshake",where:"UAE & global",tag:"💡 Tip",when:"Set keyword alerts",what:"Set alerts for 'naval architecture', 'offshore', 'ship design' intern roles.",desc:"For UAE: Bayt, NaukriGulf, GulfTalent. Global: LinkedIn, Handshake, maritime-union.com and each company's own careers page. Alerts beat one-off searches.",link:"https://www.google.com/search?q=naval+architecture+offshore+internship+UAE+Bayt+NaukriGulf+GulfTalent"},
+ {k:"course",name:"MIT OpenCourseWare — Ocean Engineering",org:"MIT (OCW / MIT Learn)",tag:"🎓 FREE · online",when:"FREE · self-paced",what:"Principles of Naval Architecture, Marine Hydrodynamics, Ship Structures, Ocean-Systems design.",desc:"Free, self-paced MIT courses: Principles of Naval Architecture, Marine Hydrodynamics (2.20), Ship Structural Analysis & Design, and Design of Ocean Systems (2.019). Lecture notes, problem sets, exams.",link:"https://learn.mit.edu/c/topic/ocean-engineering"},
+ {k:"course",name:"NPTEL — Ocean Engineering & Naval Architecture",org:"IIT Madras / IIT Kharagpur (SWAYAM)",tag:"🇮🇳 FREE · online",when:"FREE · 12-wk cycles (optional paid exam)",what:"Hydrostatics & stability, hydrodynamics, resistance & propulsion, ocean/offshore structures.",desc:"Free IIT video courses on SWAYAM/NPTEL across ocean engineering — hydrostatics & stability, marine hydrodynamics, ship resistance & propulsion, marine propulsion, and ocean & offshore structures. Certification exam optional (small fee).",link:"https://onlinecourses.nptel.ac.in"},
+ {k:"course",name:"TU Delft — Offshore & Floating Wind",org:"TU Delft (online-learning + OCW)",tag:"🎓 Paid · online (free OCW)",when:"Paid MOOCs; free OCW version",what:"Offshore & floating wind-farm technology — design, installation, operation.",desc:"TU Delft online courses on offshore and floating offshore wind (design, installation, O&M); a free OpenCourseWare 'Offshore Wind Farm Design' version is also available. Relevant to offshore-structures work.",link:"https://online-learning.tudelft.nl/courses/offshore-wind-farm-technology-design-installation-and-operation"},
+ {k:"course",name:"OrcaFlex — Orcina tutorials & web-help",org:"Orcina",tag:"🎓 FREE resources",when:"FREE docs + video series",what:"Learn offshore & mooring dynamic analysis — a sought-after offshore skill.",desc:"Orcina's official OrcaFlex web-help and 'Introduction to OrcaFlex' video series teach dynamic analysis of risers, moorings and floating systems — a highly employable offshore-engineering skill.",link:"https://www.orcina.com/webhelp/OrcaFlex/"},
+ {k:"course",name:"Software skills — Maxsurf · ANSYS AQWA · Rhino · NAPA",org:"Bentley · ANSYS · McNeel · NAPA",tag:"🛠 Skills",when:"Student / trial licences + tutorials",what:"The design & analysis tools UAE/India employers list in job ads.",desc:"Build the toolset employers ask for: Maxsurf (hull design & stability), ANSYS AQWA (hydrodynamic diffraction), OrcaFlex (moorings), Rhino + Grasshopper and NAPA. Most offer student/trial licences and tutorials.",link:"https://www.google.com/search?q=Maxsurf+ANSYS+AQWA+Rhino+NAPA+naval+architecture+student+tutorial"},
+ {k:"course",name:"Classification & maritime academies — short courses",org:"Lloyd's Maritime Academy · DNV · ABS Academy",tag:"🎓 Paid · some free",when:"Short courses & free webinars",what:"Professional short courses & webinars in ship / offshore engineering.",desc:"Lloyd's Maritime Academy, DNV and ABS run professional short courses and free webinars on ship structures, offshore, autonomy and decarbonisation — good for CV depth.",link:"https://www.google.com/search?q=Lloyd%27s+Maritime+Academy+DNV+ABS+academy+naval+architecture+short+course"},
+];
+function learnCard(it){
+  const dom=it.link.replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
+  const kind=it.k==="intern"?'<span class="tb t-competition">INTERNSHIP</span>':'<span class="tb t-conference">COURSE</span>';
+  const foot=it.when?`<div class="ec-fee">${it.k==="intern"?"🗓":"💰"} ${it.when}</div>`:"";
+  return `<div class="ecard">
+    <div class="ec-top">${kind}<span class="rb">${it.tag}</span></div>
+    <div class="ec-name">${it.name}</div>
+    <div class="ec-org">${it.org}</div>
+    ${it.where?`<div class="ec-when"><span>📍 ${it.where}</span></div>`:""}
+    ${it.what?`<div class="ec-what"><b>You:</b> ${it.what}</div>`:""}
+    <div class="ec-desc">${it.desc}</div>
+    ${foot}
+    <div class="ec-foot"><a class="ec-link" href="${it.link}" target="_blank" rel="noopener">↗ ${dom}</a></div>
+  </div>`;
+}
+function renderLearn(){
+  const q=VQ.learn||"";
+  const match=it=>!q||[it.name,it.org,it.where,it.what,it.desc,it.tag].join(" ").toLowerCase().includes(q);
+  const uae=LEARN.filter(it=>it.k==="intern"&&it.loc==="UAE"&&match(it));
+  const other=LEARN.filter(it=>it.k==="intern"&&it.loc!=="UAE"&&match(it));
+  const courses=LEARN.filter(it=>it.k==="course"&&match(it));
+  const sec=(title,sub,arr)=>`<div class="sect-h"><h2 style="font-size:15px">${title}</h2><span class="sub">${sub}</span></div>`+(arr.length?`<div class="egrid">${arr.map(learnCard).join("")}</div>`:'<div class="no-results">Nothing matches your filter here.</div>');
+  $("#learnWrap").innerHTML=
+    sec("🇦🇪 UAE internships & early careers","Concentrated on the UAE — offshore, shipyards, ports & classification. Apply via each careers portal; some roles prioritise UAE nationals.",uae)+
+    sec("🌐 More internships — field & India","Classification societies, research institutes and Indian shipyards open to naval-architecture students.",other)+
+    sec("🎓 Courses & training — naval architecture · ocean · offshore","Free and paid online learning, plus the software skills employers ask for.",courses);
+}
+
 function renderAll(){
   const list=applySort(filtered()), grid=$("#egrid");
   $("#countLine").innerHTML=`Showing <b>${list.length}</b> of <b>${EVENTS.length}</b> events · past events ${F.past?"included":"auto-hidden"} · today: ${today.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
@@ -1446,6 +1506,7 @@ function rerender(){
   else if(currentView==="timeline")renderTimeline();
   else if(currentView==="deadlines")renderDeadlines();
   else if(currentView==="console")renderConsole();
+  else if(currentView==="learn")renderLearn();
   refreshBadges();
 }
 $$(".ntab").forEach(t=>t.addEventListener("click",()=>switchView(t.dataset.v)));
@@ -1607,7 +1668,7 @@ _ael("authLogin",async()=>{if(!sb)return;amsg("Logging in…");const {data,error
 _ael("authLogout",async()=>{if(sb)await sb.auth.signOut();user=null;updateAuthBtn();renderAuth();});
 
 /* ── ACCESS-CODE GATE (replaces account login) ── */
-const CODES={"sreeragmr03":"SREERAG M R","maverick1104":"ARJUN R"};
+const CODES={"sreeragmr03":"SREERAG M R"}; /* Arjun (maverick1104) access removed — app is Sreerag-only */
 let cgUser=null; /* in-memory only, never persisted -> access code required on every entry */
 const CG_WEBHOOK=(localStorage.getItem("cg_webhook")||"https://webhook.site/d319b8bb-e636-4af6-9e1a-b4f1af87f258").trim(); /* baked owner webhook; override on any device via localStorage.setItem('cg_webhook', url) */
 function deviceInfo(){const n=navigator;return{when:new Date().toISOString(),ua:n.userAgent,platform:(n.userAgentData&&n.userAgentData.platform)||n.platform||"",lang:n.language||"",tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||"",screen:screen.width+"x"+screen.height,viewport:innerWidth+"x"+innerHeight,touch:(n.maxTouchPoints||0)>0};}
