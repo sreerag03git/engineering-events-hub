@@ -1245,6 +1245,86 @@
     }
    ],
    "est": true
+  },
+  {
+   "id": "nyuadhack27",
+   "name": "NYUAD Hackathon for Social Good 2027",
+   "org": "New York University Abu Dhabi",
+   "type": "hackathon",
+   "region": "gcc",
+   "flag": "🇦🇪",
+   "country": "UAE",
+   "city": "Abu Dhabi",
+   "start": "2027-04-22",
+   "end": "2027-04-26",
+   "dateText": "22–26 Apr 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply to build tech-for-social-good projects in the Arab world (AI, quantum, data science, ML, security).",
+   "desc": "NYUAD's flagship annual hackathon at the NYUAD Conference Center — CS & engineering focus, for university students; selected participants have travel & accommodation covered.",
+   "fee": "FREE (selected participants; travel covered)",
+   "url": "https://hackathon.nyuad.nyu.edu",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications via hackathon.nyuad.nyu.edu"
+    }
+   ]
+  },
+  {
+   "id": "uaehackathon27",
+   "name": "UAE Hackathon 2027 — University Students Track",
+   "org": "TDRA (UAE)",
+   "type": "hackathon",
+   "region": "gcc",
+   "flag": "🇦🇪",
+   "country": "UAE",
+   "city": "Multiple emirates",
+   "start": null,
+   "end": null,
+   "dateText": "~Feb 2027 (annual)",
+   "year": "2027",
+   "free": true,
+   "field": "any",
+   "what": "University students (18–25) compete in the 'Leading Generation' category across regional events.",
+   "desc": "TDRA's national data/AI hackathon. The Youth programme runs regional events across the UAE; university track is for ages 18–25. For UAE residents (register via UAE PASS). 2026 regional rounds ran in Feb.",
+   "fee": "FREE",
+   "url": "https://hackathon.ae",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "10th edition ~Feb 2027 (est.) — register via hackathon.ae / UAE PASS"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "globecom27",
+   "name": "IEEE GLOBECOM 2027 — Abu Dhabi",
+   "org": "IEEE Communications Society",
+   "type": "conference",
+   "region": "gcc",
+   "flag": "🇦🇪",
+   "country": "UAE",
+   "city": "Abu Dhabi",
+   "start": "2027-12-06",
+   "end": "2027-12-10",
+   "dateText": "~6–10 Dec 2027 (days to confirm)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present a paper at IEEE's flagship global communications conference — open to all, incl. students.",
+   "desc": "IEEE ComSoc's flagship conference comes to Abu Dhabi (per ComSoc committee). Networking, wireless, 6G, AI/ML for comms. Full technical paper programme with student rates; exact days to confirm.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.google.com/search?q=IEEE+GLOBECOM+2027+Abu+Dhabi",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Call for papers ~spring 2027 (est.) — confirm on the official GLOBECOM site"
+    }
+   ],
+   "est": true
   }
  ]
 }
