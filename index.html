@@ -294,6 +294,20 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   .cd-form .fld{flex:1 1 100%}
 }
 @media(max-width:400px){h1.brand{font-size:19px}.stat .n{font-size:18px}}
+/* ── VAULT-UNLOCK FX (plays after a valid access code) ── */
+#vaultFx{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(14,30,54,.98),rgba(3,7,14,.99))}
+#vaultFx.on{display:flex}
+#vaultFx.out{animation:vfxfade .5s ease forwards}
+@keyframes vfxfade{to{opacity:0;visibility:hidden}}
+.vfx-inner{width:min(440px,90vw);text-align:center;padding:20px}
+.vfx-dial{width:150px;height:150px;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 16px rgba(212,160,70,.4))}
+.vfx-dialg{transform-origin:60px 60px;animation:vfxspin 1.9s cubic-bezier(.6,.05,.2,1) forwards}
+@keyframes vfxspin{0%{transform:rotate(0)}35%{transform:rotate(150deg)}70%{transform:rotate(-70deg)}100%{transform:rotate(28deg)}}
+.vfx-log{font:12.5px/1.75 ui-monospace,Menlo,Consolas,monospace;color:#7fe39a;text-align:left;min-height:100px;white-space:pre-wrap;text-shadow:0 0 7px rgba(80,220,120,.3)}
+.vfx-status{margin-top:16px;font:700 17px/1.3 system-ui,sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.vfx-status.granted{color:#53e08a;text-shadow:0 0 18px rgba(83,224,138,.55);animation:vfxpulse .9s ease}
+@keyframes vfxpulse{0%{transform:scale(.88);opacity:.3}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.vfx-dialg{animation:none}}
 </style>
 </head>
 <body>
@@ -601,6 +615,21 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
     <div class="auth-foot">🔒 Authorised users only · every entry is logged</div>
   </div>
 </div>
+<div id="vaultFx"><div class="vfx-inner">
+  <svg class="vfx-dial" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(212,160,70,.22)" stroke-width="2"/>
+    <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(212,160,70,.5)" stroke-width="7" stroke-dasharray="2 7.1"/>
+    <circle cx="60" cy="60" r="31" fill="rgba(212,160,70,.1)" stroke="var(--gold)" stroke-width="2"/>
+    <g class="vfx-dialg">
+      <line x1="60" y1="60" x2="60" y2="20" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="60" y1="60" x2="60" y2="88" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="20" r="4.5" fill="var(--gold)"/>
+      <circle cx="60" cy="60" r="6" fill="var(--gold2)"/>
+    </g>
+  </svg>
+  <div class="vfx-log" id="vfxLog"></div>
+  <div class="vfx-status" id="vfxStatus">AUTHENTICATING</div>
+</div></div>
 <div id="cgLogModal" class="auth-modal">
   <div class="auth-card">
     <button id="cgLogClose" class="auth-x">✕</button>
@@ -1749,12 +1778,30 @@ function codeGateInit(){
   document.body.classList.add("gated");$("#codeGate").style.display="flex";
   const i=$("#cgInput");if(i)setTimeout(()=>i.focus(),60);
 }
+function playVaultFx(name,done){
+  const fx=$("#vaultFx"),log=$("#vfxLog"),st=$("#vfxStatus");
+  if(!fx){done&&done();return;}
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  log.innerHTML="";st.textContent="AUTHENTICATING";st.className="vfx-status";
+  fx.classList.remove("out");fx.classList.add("on");
+  if(reduce){st.textContent="Access granted";setTimeout(()=>{fx.classList.remove("on");done&&done();},450);return;}
+  const lines=["› verifying access code…","› decrypting vault key  [████████] 100%","› disengaging security bolts…","› clearance confirmed"];
+  let i=0;const step=()=>{
+    if(i<lines.length){log.textContent+=(i?"\n":"")+lines[i];i++;setTimeout(step,440);}
+    else{st.textContent="✓ Vault unlocked — Welcome, "+name;st.className="vfx-status granted";
+      setTimeout(()=>{fx.classList.add("out");setTimeout(()=>{fx.classList.remove("on","out");done&&done();},480);},950);}
+  };
+  setTimeout(step,300);
+}
 function cgUnlock(code){
   const u=CODES[code];
   cgUser=u.name; cgTabs=u.tabs;
   const d=recordLogin(u.name);
-  document.body.classList.remove("gated");$("#codeGate").style.display="none";showWho();applyAccess();
-  const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
+  $("#codeGate").style.display="none";
+  playVaultFx(u.name,()=>{
+    document.body.classList.remove("gated");showWho();applyAccess();
+    const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
+  });
 }
 function cgTry(){const raw=($("#cgInput").value||"").trim().toLowerCase();if(CODES[raw]){$("#cgMsg").textContent="";cgUnlock(raw);}else{if(raw)recordDenied(raw);$("#cgMsg").textContent="Invalid access code — entry denied.";$("#cgInput").value="";$("#cgInput").focus();}}
 function openAccessLog(){const m=$("#cgLogModal");if(!m)return;$("#cgLogList").innerHTML=cgLog().map(d=>`<div class="cglog-row"><div><b>${d.user||"?"}</b>${d.denied?' · tried: '+(d.attempted||''):''} · ${prettyDevice(d)}</div><div class="cglog-when">${new Date(d.when).toLocaleString()} · ${d.tz}</div></div>`).join("")||'<div class="gate-note">No logins recorded on this device yet.</div>';m.style.display="flex";}
