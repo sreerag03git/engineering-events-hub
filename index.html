@@ -578,7 +578,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
     <div id="supMsg" class="auth-msg"></div>
   </div>
   <div id="supBody" style="display:none">
-    <div class="info-box">The cockpit records <b>every</b> action on this device — codes accepted/denied, which events each user opens or shortlists, sections, notes. The live link also pushes each event to your monitoring feed (all users &amp; devices).</div>
+    <div class="info-box">The cockpit shows <b>every</b> action across <b>all users &amp; devices</b> — pulled live from your monitoring feed, merged with this device's own log. Codes accepted/denied, which events each user opens or shortlists, sections and notes. Tap ⟳ Refresh for the latest (feed keeps ~12h of history).</div>
     <div class="sup-hook">
       <code id="supHookUrl"></code>
       <button class="abtn" id="supOpen">↗ Open live feed</button>
@@ -1583,22 +1583,40 @@ function renderSuper(){
 function actLabel(a){return ({"opened event":"📄 opened","tracked event":"⭐ shortlisted","untracked event":"✖ removed shortlist","opened section":"📂 section","noted event":"📝 noted","viewed event":"👁 viewed"})[a]||("· "+a);}
 function renderCockpit(){
   if(!$("#ckBody"))return;
-  const log=cgLog(),isLogin=d=>!d.denied&&!d.action;
+  paintCockpit(mergeLogs(cgLog(),ckRemote));
+  fetchRemote().then(r=>{ckRemote=r;if($("#ckBody")&&$("#ckBody").style.display!=="none")paintCockpit(mergeLogs(cgLog(),r));}).catch(()=>{});
+}
+function mergeLogs(a,b){const seen=new Set(),out=[];for(const d of a.concat(b||[])){if(!d)continue;const k=(d.when||"")+"|"+(d.user||"")+"|"+(d.denied?"denied:"+(d.attempted||""):(d.action||"login"))+"|"+(d.detail||"");if(seen.has(k))continue;seen.add(k);out.push(d);}return out.sort((x,y)=>(y.when||"").localeCompare(x.when||""));}
+function parseRemote(s,when){ /* reconstruct an entry from a "user | kind | detail | iso" feed line */
+  const e={when,summary:s},p=s.split(" | ");
+  if(p.length>=4){
+    e.user=p[0]||"?"; const kind=p[1]||"login"; e.detail=p[2]||""; if(p[3])e.when=p[3];
+    if(/^DENIED:/.test(kind)){e.denied=true;e.user="DENIED";e.attempted=kind.slice(7);}
+    else if(kind!=="login"){e.action=kind;}
+    return e;
+  }
+  e.user="?"; return e; /* unrecognised / legacy line: show raw */
+}
+const devLabel=d=>d&&d.ua?prettyDevice(d):"🌐 live feed";
+async function fetchRemote(){try{const r=await fetch(CG_WEBHOOK.replace(/\/$/,"")+"/json?poll=1&since=12h",{cache:"no-store"});if(!r.ok)return ckRemote;const txt=await r.text(),out=[];for(const line of txt.split("\n")){if(!line.trim())continue;let m;try{m=JSON.parse(line);}catch(_){continue;}if(m.event!=="message"||!m.message)continue;out.push(parseRemote(m.message,new Date((m.time||0)*1000).toISOString()));}return out;}catch(_){return ckRemote;}}
+function paintCockpit(log){
+  if(!$("#ckBody"))return;
+  const isLogin=d=>!d.denied&&!d.action;
   const cnt=f=>log.filter(f).length;
   const tiles=[["Total",log.length],["Logins",cnt(isLogin)],["Denied",cnt(d=>d.denied)],["Opened",cnt(d=>d.action==="opened event")],["Shortlisted",cnt(d=>d.action==="tracked event")],["Sections",cnt(d=>d.action==="opened section")]];
   $("#ckStats").innerHTML=tiles.map(t=>`<div class="ck-tile"><div class="n">${t[1]}</div><div class="l">${t[0]}</div></div>`).join("");
   const users={};log.forEach(d=>{if(d.denied||!d.user)return;const x=users[d.user]=users[d.user]||{logins:0,opened:0,short:0,actions:0,last:d.when};if(isLogin(d))x.logins++;else x.actions++;if(d.action==="opened event")x.opened++;if(d.action==="tracked event")x.short++;});
-  $("#ckUsers").innerHTML=Object.keys(users).map(u=>{const x=users[u];return `<div class="ck-urow"><div><span class="u">${u}</span><div class="dv">last seen ${new Date(x.last).toLocaleString()}</div></div><div class="ck-ucnt">${x.logins} logins · ${x.opened} opened · ${x.short} shortlisted · ${x.actions} actions</div></div>`;}).join("")||'<div style="padding:12px;color:var(--mu)">No users recorded on this device.</div>';
-  const listRows=(arr,empty)=>arr.map(d=>`<div class="sup-row"><div><span class="u">${d.user||"?"}</span> · <b style="color:var(--tx)">${d.detail||"?"}</b><div class="dv">${prettyDevice(d)}</div></div><div class="tm">${new Date(d.when).toLocaleString()}</div></div>`).join("")||('<div style="padding:12px;color:var(--mu)">'+empty+'</div>');
+  $("#ckUsers").innerHTML=Object.keys(users).map(u=>{const x=users[u];return `<div class="ck-urow"><div><span class="u">${u}</span><div class="dv">last seen ${new Date(x.last).toLocaleString()}</div></div><div class="ck-ucnt">${x.logins} logins · ${x.opened} opened · ${x.short} shortlisted · ${x.actions} actions</div></div>`;}).join("")||'<div style="padding:12px;color:var(--mu)">No users recorded yet.</div>';
+  const listRows=(arr,empty)=>arr.map(d=>`<div class="sup-row"><div><span class="u">${d.user||"?"}</span> · <b style="color:var(--tx)">${d.detail||"?"}</b><div class="dv">${devLabel(d)}</div></div><div class="tm">${new Date(d.when).toLocaleString()}</div></div>`).join("")||('<div style="padding:12px;color:var(--mu)">'+empty+'</div>');
   $("#ckOpened").innerHTML=listRows(log.filter(d=>d.action==="opened event"),"No conferences / competitions opened yet.");
   $("#ckShort").innerHTML=listRows(log.filter(d=>d.action==="tracked event"),"Nothing shortlisted yet.");
   const unames=[...new Set(log.filter(d=>!d.denied&&d.user).map(d=>d.user))];
   if(ckFilter!=="all"&&ckFilter!=="denied"&&!unames.includes(ckFilter))ckFilter="all";
   $("#ckFilters").innerHTML=["all",...unames,"denied"].map(f=>`<button class="ck-f${ckFilter===f?" on":""}" data-f="${f}">${f==="all"?"All":f==="denied"?"⛔ Denied":f}</button>`).join("");
-  $("#ckFilters").querySelectorAll(".ck-f").forEach(b=>b.addEventListener("click",()=>{ckFilter=b.dataset.f;renderCockpit();}));
+  $("#ckFilters").querySelectorAll(".ck-f").forEach(b=>b.addEventListener("click",()=>{ckFilter=b.dataset.f;paintCockpit(mergeLogs(cgLog(),ckRemote));}));
   $("#ckFeed").innerHTML=log.filter(d=>ckFilter==="all"?true:ckFilter==="denied"?d.denied:(d.user===ckFilter&&!d.denied)).map(d=>{
     const act=d.denied?("⛔ denied code: "+(d.attempted||"")):isLogin(d)?"🔓 signed in":actLabel(d.action)+(d.detail?" — "+d.detail:"");
-    return `<div class="sup-row"><div><span class="u">${d.user||"?"}</span> · ${act}<div class="dv">${prettyDevice(d)}</div></div><div class="tm">${new Date(d.when).toLocaleString()}</div></div>`;
+    return `<div class="sup-row"><div><span class="u">${d.user||"?"}</span> · ${act}<div class="dv">${devLabel(d)}</div></div><div class="tm">${new Date(d.when).toLocaleString()}</div></div>`;
   }).join("")||'<div style="padding:14px;color:var(--mu)">No activity in this view.</div>';
 }
 
@@ -1912,6 +1930,7 @@ let cgTabs="*"; /* allowed nav tabs for the current user */
 let cgAdmin=false; /* creator (full access) — only one who sees Supervision */
 let superUnlocked=false; /* supervisor code entered this session */
 let ckFilter="all"; /* cockpit stream filter */
+let ckRemote=[]; /* latest activity pulled from the live monitoring feed (all devices) */
 function applyAccess(){
   const ok=v=>cgTabs==="*"||cgTabs.includes(v);
   $$(".ntab").forEach(b=>{let vis=ok(b.dataset.v);if(b.dataset.v==="super")vis=vis&&cgAdmin;b.style.display=vis?"":"none";});
@@ -1924,14 +1943,22 @@ const CG_WEBHOOK=(localStorage.getItem("cg_webhook")||"https://ntfy.sh/helm-mon-
 function deviceInfo(){const n=navigator;return{when:new Date().toISOString(),ua:n.userAgent,platform:(n.userAgentData&&n.userAgentData.platform)||n.platform||"",lang:n.language||"",tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||"",screen:screen.width+"x"+screen.height,viewport:innerWidth+"x"+innerHeight,touch:(n.maxTouchPoints||0)>0};}
 function prettyDevice(d){const ua=d.ua||"";let b="Browser";if(/edg/i.test(ua))b="Edge";else if(/opr|opera/i.test(ua))b="Opera";else if(/chrome|crios/i.test(ua))b="Chrome";else if(/firefox|fxios/i.test(ua))b="Firefox";else if(/safari/i.test(ua))b="Safari";let os=d.platform||"";if(/win/i.test(os))os="Windows";else if(/android/i.test(ua))os="Android";else if(/iphone|ipad|ios/i.test(ua))os="iOS";else if(/mac/i.test(os))os="macOS";else if(/linux/i.test(os))os="Linux";return b+(os?" on "+os:"")+(d.touch?" · touch":"")+" · "+d.screen;}
 function cgLog(){try{return JSON.parse(localStorage.getItem("cg_log")||"[]");}catch(_){return[];}}
-function recordLogin(name){const d=deviceInfo();d.user=name;d.summary=name+" · "+prettyDevice(d)+" · "+new Date(d.when).toLocaleString()+" · "+d.tz;const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,100)));if(CG_WEBHOOK){try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",body:(d.summary||JSON.stringify(d))});}catch(_){}}return d;}
-function recordDenied(code){const d=deviceInfo();d.user="DENIED";d.denied=true;d.attempted=code;d.summary="⛔ DENIED code: "+code+" · "+prettyDevice(d)+" · "+new Date(d.when).toLocaleString()+" · "+d.tz;const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,100)));if(CG_WEBHOOK){try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",body:(d.summary||JSON.stringify(d))});}catch(_){}}}
+function cgSend(d){ /* push one ASCII, pipe-delimited line to the monitoring feed (beacon first, fetch fallback) */
+  if(!CG_WEBHOOK||!d)return;
+  const kind=d.denied?("DENIED:"+(d.attempted||"")):(d.action||"login");
+  let line=[d.user||"?",kind,(d.detail||""),(d.when||new Date().toISOString())].join(" | ");
+  line=line.replace(/[–—]/g,"-").replace(/→/g,"->").replace(/[^\x20-\x7E]/g,""); /* ASCII-only so the feed stores it as text, not a file */
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(CG_WEBHOOK,line))return;}catch(_){}
+  try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",keepalive:true,body:line});}catch(_){}
+}
+function recordLogin(name){const d=deviceInfo();d.user=name;d.summary=name+" · "+prettyDevice(d)+" · "+new Date(d.when).toLocaleString()+" · "+d.tz;const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,100)));cgSend(d);return d;}
+function recordDenied(code){const d=deviceInfo();d.user="DENIED";d.denied=true;d.attempted=code;d.summary="⛔ DENIED code: "+code+" · "+prettyDevice(d)+" · "+new Date(d.when).toLocaleString()+" · "+d.tz;const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,100)));cgSend(d);}
 function cgActivity(action,detail){ /* records a supervised user's activity to this device + live webhook; creator's own actions are not logged */
   if(!cgUser||cgAdmin)return;
   const d=deviceInfo();d.user=cgUser;d.action=action;if(detail)d.detail=detail;
   d.summary=cgUser+" · "+action+(detail?": "+detail:"")+" · "+new Date(d.when).toLocaleString();
   const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,250)));
-  if(CG_WEBHOOK){try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",body:(d.summary||JSON.stringify(d))});}catch(_){}}
+  cgSend(d);
 }
 function showWho(){const b=$("#btnWho");if(!b)return;const name=cgUser;if(name){b.style.display="inline-flex";b.textContent="👤 "+name;}else b.style.display="none";}
 function codeGateInit(){
