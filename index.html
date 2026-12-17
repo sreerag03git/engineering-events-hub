@@ -383,6 +383,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <button class="ntab" data-v="uae">🇦🇪 UAE</button>
   <button class="ntab" data-v="global">🌐 Global / Hybrid</button>
   <button class="ntab" data-v="elec">⚡ Electrical</button>
+  <button class="ntab" data-v="marine">⚓ Marine / Offshore</button>
   <button class="ntab" data-v="timeline">📅 Timeline</button>
   <button class="ntab" data-v="deadlines">⏱ Deadlines</button>
   <button class="ntab" data-v="console">☰ My Console <span class="badge-n" id="consBadge">0</span></button>
@@ -603,6 +604,18 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
       <div class="sup-feed" id="ckFeed"></div>
     </div>
   </div>
+</div>
+
+<!-- ═══════════ MARINE / OFFSHORE ═══════════ -->
+<div class="view" id="v-marine">
+  <div class="info-box">Naval architecture, shipbuilding, ocean &amp; offshore engineering — conferences, competitions, awards and fests. For roles, see the Internships &amp; Courses tab.</div>
+  <input class="vq" data-vq="marine" placeholder="🔍  Search marine / offshore events — topic, city, month…">
+  <div class="sect-h"><h2>🎓 Conferences &amp; papers</h2><span class="sub">present / submit — ship &amp; offshore structures, hydrodynamics, ocean engineering</span></div>
+  <div class="egrid" id="marConfGrid"></div>
+  <div class="sect-h"><h2>🏆 Competitions &amp; awards</h2><span class="sub">design, build, race &amp; student prizes</span></div>
+  <div class="egrid" id="marCompGrid"></div>
+  <div class="sect-h"><h2>🎉 Fests &amp; hackathons</h2><span class="sub">marine college fests &amp; challenges</span></div>
+  <div class="egrid" id="marFestGrid"></div>
 </div>
 
 <!-- ═══════════ TIMELINE ═══════════ -->
@@ -1302,7 +1315,7 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));refreshBadges();if(t
 const trackedIds=()=>[...new Set([...Object.keys(S.st),...Object.keys(S.notes)])].filter(id=>S.st[id]||S.notes[id]);
 
 const F={q:"",type:"all",field:"all",region:"all",year:"all",mode:"all",free:false,past:false,dl:false,group:"date",sort:"date"};
-const VQ={hack:"",comp:"",india:"",uae:"",global:"",elec:"",console:"",learn:""}; /* per-tab search queries */
+const VQ={hack:"",comp:"",india:"",uae:"",global:"",elec:"",marine:"",console:"",learn:""}; /* per-tab search queries */
 
 /* ── render helpers ── */
 function cdownHtml(e){
@@ -1539,6 +1552,13 @@ function renderElec(){
   fill("#elecIndiaGrid",sortByDate(el.filter(e=>e.region==="india")));
   fill("#elecGlobalGrid",sortByDate(el.filter(e=>e.region!=="gcc"&&e.region!=="india")));
 }
+function renderMarine(){
+  const m=EVENTS.filter(e=>!isPast(e)&&fieldOf(e)==="marine"&&matchQ(e,VQ.marine));
+  const fill=(id,arr)=>{const g=$(id);g.innerHTML=arr.length?arr.map(cardHtml).join(""):'<div class="no-results">Nothing here yet.</div>';bindCards(g);};
+  fill("#marConfGrid",sortByDate(m.filter(e=>e.type==="conference")));
+  fill("#marCompGrid",sortByDate(m.filter(e=>e.type==="competition"||e.type==="award")));
+  fill("#marFestGrid",sortByDate(m.filter(e=>e.type==="fest"||e.type==="hackathon")));
+}
 function hookViewUrl(){try{const u=new URL(CG_WEBHOOK);if(/webhook\.site$/.test(u.hostname)){const id=u.pathname.replace(/^\//,"").split("/")[0];return u.origin+"/#!/view/"+id;}}catch(_){}return CG_WEBHOOK;}
 function supRainInit(){const r=$("#supRain");if(!r||r.dataset.ready)return;r.dataset.ready="1";for(let c=0;c<13;c++){const s=document.createElement("span");let t="";for(let l=0;l<70;l++)t+=(Math.random()<.5?"0":"1")+(Math.random()<.5?"0":"1")+"\n";s.textContent=t+t;s.style.left=(c*7.8)+"%";s.style.animationDuration=(5+Math.random()*7).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*8).toFixed(1)+"s";r.appendChild(s);}}
 function playSupFx(done){
@@ -1719,6 +1739,7 @@ function rerender(){
   else if(currentView==="uae")renderUAE();
   else if(currentView==="global")renderGlobal();
   else if(currentView==="elec")renderElec();
+  else if(currentView==="marine")renderMarine();
   else if(currentView==="super")renderSuper();
   else if(currentView==="timeline")renderTimeline();
   else if(currentView==="deadlines")renderDeadlines();
@@ -1890,7 +1911,8 @@ _ael("authLogout",async()=>{if(sb)await sb.auth.signOut();user=null;updateAuthBt
 const CODES={
   "sreeragmr03":{name:"SREERAG M R",tabs:"*",admin:true},
   "amarnath10":{name:"AMARNATH SURESH",tabs:["hack","india","global","elec"]},
-  "navami25":{name:"NAVAMI SUTHESH",tabs:["hack","india","global","elec"]}
+  "navami25":{name:"NAVAMI SUTHESH",tabs:["hack","india","global","elec"]},
+  "alfred2006":{name:"ALFRED CHRISTEEN",tabs:["marine","learn"]}
 };
 const SUPER_CODE="siniravi@2004"; /* second code gating the Supervision section */
 const COCKPIT_CODE="sreerag@2006"; /* third code gating the full activity cockpit */
