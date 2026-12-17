@@ -327,6 +327,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <button class="ntab" data-v="hack">💻 Hackathons</button>
   <button class="ntab" data-v="comp">🏆 Competitions &amp; Awards</button>
   <button class="ntab" data-v="india">🇮🇳 India &amp; Defence</button>
+  <button class="ntab" data-v="uae">🇦🇪 UAE</button>
   <button class="ntab" data-v="timeline">📅 Timeline</button>
   <button class="ntab" data-v="deadlines">⏱ Deadlines</button>
   <button class="ntab" data-v="console">☰ My Console <span class="badge-n" id="consBadge">0</span></button>
@@ -480,6 +481,14 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <div class="egrid" id="defGrid"></div>
   <div class="sect-h"><h2>🎓 College Fests &amp; India Conferences</h2><span class="sub">present papers, race models, network</span></div>
   <div class="egrid" id="indiaFestGrid"></div>
+</div>
+
+<!-- ═══════════ UAE ═══════════ -->
+<div class="view" id="v-uae">
+  <div class="info-box">Everything in the UAE you can enter, present at or submit to — offshore &amp; energy conferences (ADIPEC, ADNOC/SPE), maritime &amp; ocean events, student hackathons, and awards. Verify dates on each official page.</div>
+  <input class="vq" data-vq="uae" placeholder="🔍  Search UAE events — topic, city, field…">
+  <div class="sect-h"><h2>🇦🇪 UAE events</h2><span class="sub">Abu Dhabi · Dubai · Sharjah — conferences, hackathons, competitions &amp; awards</span></div>
+  <div class="egrid" id="uaeGrid"></div>
 </div>
 
 <!-- ═══════════ TIMELINE ═══════════ -->
@@ -1164,7 +1173,7 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));refreshBadges();if(t
 const trackedIds=()=>[...new Set([...Object.keys(S.st),...Object.keys(S.notes)])].filter(id=>S.st[id]||S.notes[id]);
 
 const F={q:"",type:"all",field:"all",region:"all",year:"all",mode:"all",free:false,past:false,dl:false,group:"date",sort:"date"};
-const VQ={hack:"",comp:"",india:"",console:"",learn:""}; /* per-tab search queries */
+const VQ={hack:"",comp:"",india:"",uae:"",console:"",learn:""}; /* per-tab search queries */
 
 /* ── render helpers ── */
 function cdownHtml(e){
@@ -1378,6 +1387,12 @@ function renderIndia(){
   $("#indiaFestGrid").innerHTML=fests.map(cardHtml).join("");
   bindCards($("#defGrid"));bindCards($("#indiaFestGrid"));
 }
+function renderUAE(){
+  const list=sortByDate(EVENTS.filter(e=>!isPast(e)&&e.country==="UAE"&&matchQ(e,VQ.uae)));
+  const g=$("#uaeGrid");
+  g.innerHTML=list.length?list.map(cardHtml).join(""):'<div class="no-results">Nothing matches your filter here.</div>';
+  bindCards(g);
+}
 
 /* ── DASHBOARD ── */
 function allDeadlines(){
@@ -1503,6 +1518,7 @@ function rerender(){
   else if(currentView==="hack")renderHack();
   else if(currentView==="comp")renderComp();
   else if(currentView==="india")renderIndia();
+  else if(currentView==="uae")renderUAE();
   else if(currentView==="timeline")renderTimeline();
   else if(currentView==="deadlines")renderDeadlines();
   else if(currentView==="console")renderConsole();
