@@ -1778,6 +1778,195 @@
     }
    ],
    "est": true
+  },
+  {
+   "id": "omae28",
+   "name": "ASME OMAE 2028 — Aberdeen",
+   "org": "ASME (Ocean, Offshore & Arctic Engineering Division)",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "Aberdeen",
+   "tier": 1,
+   "start": "2028-06-11",
+   "end": "2028-06-18",
+   "dateText": "11–18 Jun 2028",
+   "year": "2028",
+   "free": false,
+   "field": "marine",
+   "what": "Submit / present a paper — the flagship ocean, offshore & arctic engineering conference. Open to all, incl. students.",
+   "desc": "47th ASME International Conference on Ocean, Offshore and Arctic Engineering, at TECA/P&J Live, Aberdeen. Hydrodynamics, offshore structures, pipelines & risers, renewables, arctic. Full technical paper programme.",
+   "fee": "Delegate; ASME student rates",
+   "url": "https://event.asme.org/OMAE",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstracts ~mid-2027 (est.) — confirm on event.asme.org/OMAE"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "offshoreeurope27",
+   "name": "SPE Offshore Europe 2027 — Aberdeen",
+   "org": "SPE / RX",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "Aberdeen",
+   "tier": 1,
+   "start": "2027-09-07",
+   "end": "2027-09-09",
+   "dateText": "7–9 Sep 2027",
+   "year": "2027",
+   "free": false,
+   "field": "marine",
+   "what": "Present in the SPE technical conference; dedicated student/young-professional programme at Europe's flagship offshore event.",
+   "desc": "SPE Offshore Europe Conference & Exhibition at P&J Live, Aberdeen — offshore energy, subsea, decommissioning, energy transition. SPE technical papers + student programme.",
+   "fee": "Delegate; student passes",
+   "url": "https://www.offshore-europe.co.uk",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Call for papers ~late 2026 / early 2027 — see offshore-europe.co.uk"
+    }
+   ]
+  },
+  {
+   "id": "subseaexpo27",
+   "name": "Subsea Expo 2027 — Aberdeen",
+   "org": "Global Underwater Hub",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "Aberdeen",
+   "start": "2027-03-10",
+   "end": "2027-03-11",
+   "dateText": "10–11 Mar 2027",
+   "year": "2027",
+   "free": true,
+   "field": "marine",
+   "what": "Attend the free subsea technical conference & exhibition — sessions, careers & networking across the subsea industry.",
+   "desc": "The UK's flagship subsea event at P&J Live, Aberdeen — subsea engineering, offshore renewables, decommissioning. Free technical conference programme; strong for marine/offshore careers.",
+   "fee": "FREE to attend",
+   "url": "https://www.subseaexpo.com",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Free visitor registration — subseaexpo.com"
+    }
+   ]
+  },
+  {
+   "id": "oceanology28",
+   "name": "Oceanology International 2028 — London",
+   "org": "RX",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "London",
+   "start": "2028-03-14",
+   "end": "2028-03-16",
+   "dateText": "14–16 Mar 2028",
+   "year": "2028",
+   "free": true,
+   "field": "marine",
+   "what": "Attend the technical conference & early-career programme at the flagship ocean-technology event (every 2 years).",
+   "desc": "Oceanology International at ExCeL London — ocean science & technology, hydrography, marine robotics/AUVs, offshore renewables. Conference programme (incl. Catch the Next Wave) + careers.",
+   "fee": "Visitor registration (typically free)",
+   "url": "https://www.oceanologyinternational.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Registration opens ~2027 — oceanologyinternational.com"
+    }
+   ]
+  },
+  {
+   "id": "windprop27",
+   "name": "RINA Wind Propulsion 2027",
+   "org": "Royal Institution of Naval Architects (RINA)",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "London (TBC)",
+   "start": "2027-04-14",
+   "end": "2027-04-15",
+   "dateText": "14–15 Apr 2027",
+   "year": "2027",
+   "free": false,
+   "field": "marine",
+   "what": "Submit an abstract / present a paper on wind-assisted ship propulsion — CFP open; selected papers to IJME.",
+   "desc": "RINA conference on wind propulsion for ships (rotor sails, wings, kites) — 'Proven Performance'. Abstract submission open via rina.org.uk; peer-reviewed route to the Int'l Journal of Maritime Engineering.",
+   "fee": "Delegate; RINA student rates",
+   "url": "https://www.rina.org.uk/events",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "txt": "Abstract submission open — 'Submit Abstract for Wind Propulsion 2027' on rina.org.uk"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "warship27",
+   "name": "RINA Warship 2027 — Future-proofing a Navy",
+   "org": "Royal Institution of Naval Architects (RINA)",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "UK (TBC)",
+   "defence": true,
+   "start": "2027-06-21",
+   "end": "2027-06-22",
+   "dateText": "21–22 Jun 2027",
+   "year": "2027",
+   "free": false,
+   "field": "marine",
+   "what": "Present / attend RINA's flagship naval-ship conference — naval architecture & marine engineering for warships.",
+   "desc": "RINA Warship 2027: 'Future-proofing a Navy' — warship design, survivability, systems integration. Peer-reviewed papers (route to IJME); defence/naval focus.",
+   "fee": "Delegate; RINA student rates",
+   "url": "https://www.rina.org.uk/events",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Call for papers via rina.org.uk/events"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "breakwaters27",
+   "name": "ICE Coasts, Marine Structures & Breakwaters 2027",
+   "org": "Institution of Civil Engineers (ICE)",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "Edinburgh",
+   "start": "2027-09-22",
+   "end": "2027-09-24",
+   "dateText": "22–24 Sep 2027",
+   "year": "2027",
+   "free": false,
+   "field": "civil",
+   "what": "Present an accepted paper (full papers due 8 Jan 2027) at ICE's flagship coastal & marine-structures conference.",
+   "desc": "ICE 'Coasts, Marine Structures and Breakwaters' in Edinburgh — breakwaters, ports & marinas, seawalls, coastal risk & resilience. Abstracts closed (Aug 2026); full papers due 8 Jan 2027.",
+   "fee": "Delegate; ICE student rates",
+   "url": "https://www.ice.org.uk/events/upcoming-events/coasts-marine-structures-and-breakwaters-2027",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2027-01-08",
+     "txt": "Full papers due 8 Jan 2027 (abstracts closed Aug 2026)"
+    }
+   ]
   }
  ]
 }
