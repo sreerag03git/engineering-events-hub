@@ -1168,7 +1168,7 @@ const isLive=e=>{if(!e.start)return false;return P(e.start)<=today&&today<=P(e.e
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){S={}}
 S.st=S.st||{};S.notes=S.notes||{};S.custom=S.custom||[];S.feedEvents=S.feedEvents||[];
 /* merge any events pulled earlier from an update feed (persist offline) */
-if(S.feedEvents.length){const _have=new Set(EVENTS.map(e=>e.id));for(const e of S.feedEvents){if(e&&e.id&&!_have.has(e.id)){EVENTS.push(e);_have.add(e.id);}}}
+if(S.feedEvents.length){const _idx=new Map(EVENTS.map((e,i)=>[e.id,i]));for(const e of S.feedEvents){if(!e||!e.id)continue;if(_idx.has(e.id))EVENTS[_idx.get(e.id)]=e;else{EVENTS.push(e);_idx.set(e.id,EVENTS.length-1);}}}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));refreshBadges();if(typeof cloudPush==="function")cloudPush();};
 const trackedIds=()=>[...new Set([...Object.keys(S.st),...Object.keys(S.notes)])].filter(id=>S.st[id]||S.notes[id]);
 
@@ -1561,8 +1561,9 @@ async function pullFeed(manual){
     const r=await fetch(url,{cache:"no-store"}); if(!r.ok)throw 0;
     const d=await r.json();
     const incoming=Array.isArray(d)?d:(d.events||[]);
-    const have=new Set(EVENTS.map(e=>e.id)); let added=0;
-    for(const e of incoming){if(e&&e.id&&!have.has(e.id)){EVENTS.push(e);S.feedEvents.push(e);have.add(e.id);added++;}}
+    const idx=new Map(EVENTS.map((e,i)=>[e.id,i])); let added=0;
+    for(const e of incoming){if(!e||!e.id)continue;if(idx.has(e.id)){EVENTS[idx.get(e.id)]=e;}else{EVENTS.push(e);idx.set(e.id,EVENTS.length-1);added++;}}
+    S.feedEvents=incoming.filter(e=>e&&e.id);
     if(d.updated)S.feedUpdated=d.updated;
     save(); if($("#updLbl")&&S.feedUpdated)$("#updLbl").textContent=S.feedUpdated;
     initStats(); rerender();

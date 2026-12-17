@@ -682,25 +682,23 @@
    "region": "gcc",
    "flag": "🇦🇪",
    "country": "UAE",
-   "city": "Dubai / Sharjah",
-   "start": null,
-   "end": null,
-   "dateText": "Periodic — no 2027 edition confirmed",
+   "city": "Armani Ballroom, Burj Khalifa, Dubai",
+   "start": "2027-02-04",
+   "end": "2027-02-04",
+   "dateText": "4 Feb 2027",
    "year": "2027",
    "free": false,
    "field": "marine",
-   "rolling": true,
    "what": "Present / attend a Gulf marine-technology conference run by naval-architecture alumni.",
-   "desc": "Periodic marine-technical conference (editions 2013, 2019…) by MAST, the CUSAT naval-architecture alumni network in the UAE — strong Indian-NA diaspora networking. No 2027 edition announced yet.",
+   "desc": "MASTECH 2027 'Redefining Resilience' — the 7th edition of MAST's global maritime, offshore & oil-&-gas technical conference, run by the CUSAT naval-architecture alumni network in the UAE. Technical papers + strong Indian-NA diaspora networking.",
    "fee": "Delegate registration",
-   "url": "https://www.google.com/search?q=MASTECH+MAST+marine+technical+conference+UAE",
+   "url": "https://www.uaemastech.com",
    "deadlines": [
     {
-     "t": "Watch",
-     "txt": "No 2027 edition confirmed — watch MAST UAE channels"
+     "t": "Register",
+     "txt": "7th edition confirmed — register via uaemastech.com"
     }
-   ],
-   "est": true
+   ]
   },
   {
    "id": "otc27",
@@ -1967,6 +1965,60 @@
      "txt": "Full papers due 8 Jan 2027 (abstracts closed Aug 2026)"
     }
    ]
+  },
+  {
+   "id": "speiadcme27",
+   "name": "SPE/IADC Middle East Drilling Technology Conference 2027",
+   "org": "SPE / IADC",
+   "type": "conference",
+   "region": "gcc",
+   "flag": "🇦🇪",
+   "country": "UAE",
+   "city": "Conrad Abu Dhabi Etihad Towers, Abu Dhabi",
+   "start": "2027-06-08",
+   "end": "2027-06-10",
+   "dateText": "8–10 Jun 2027 (verify)",
+   "year": "2027",
+   "free": false,
+   "field": "marine",
+   "what": "Submit / present a paper on drilling technology at the Gulf's SPE/IADC drilling conference — open to all, incl. students.",
+   "desc": "Offshore & onshore drilling technology — well construction, automation, subsurface, HPHT. SPE technical paper programme; held in Abu Dhabi. Dates from listings; confirm on the official site.",
+   "fee": "Delegate; SPE student rates",
+   "url": "https://www.spe-events.org/me-drilling-technology",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Dates ~8–10 Jun 2027 (est.) — confirm on spe-events.org/me-drilling-technology"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "tmstanker27",
+   "name": "The Maritime Standard Tanker Conference 2027",
+   "org": "The Maritime Standard",
+   "type": "conference",
+   "region": "gcc",
+   "flag": "🇦🇪",
+   "country": "UAE",
+   "city": "Dubai",
+   "start": null,
+   "end": null,
+   "dateText": "~Nov 2027 (annual)",
+   "year": "2027",
+   "free": false,
+   "field": "marine",
+   "what": "Attend / network at the Gulf's leading tanker-shipping conference (held with the TMS Awards).",
+   "desc": "Annual tanker-shipping conference in Dubai — tanker markets, decarbonisation, ship operations & management. Strong GCC maritime industry networking.",
+   "fee": "Delegate / ticketed",
+   "url": "https://tmstankerconference.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "~Nov 2027 — confirm on tmstankerconference.com"
+    }
+   ],
+   "est": true
   }
  ]
 }
