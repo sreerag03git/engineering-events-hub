@@ -294,6 +294,17 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   .cd-form .fld{flex:1 1 100%}
 }
 @media(max-width:400px){h1.brand{font-size:19px}.stat .n{font-size:18px}}
+/* ── Supervision (creator-only) ── */
+.sup-lock{max-width:420px;margin:30px auto;text-align:center}
+.sup-lock input{width:100%;margin:12px 0;background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 14px;font-size:14px;letter-spacing:.06em}
+.sup-hook{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.sup-hook code{font-size:11.5px;color:var(--mu2);word-break:break-all;flex:1;min-width:170px}
+.sup-feed{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-height:50vh;overflow:auto}
+.sup-row{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+.sup-row:last-child{border-bottom:none}
+.sup-row .u{font-weight:700;color:var(--gold2)}
+.sup-row .dv{font-size:10px;color:var(--mu);margin-top:2px}
+.sup-row .tm{font-size:11px;color:var(--mu);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -334,6 +345,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <button class="ntab" data-v="deadlines">⏱ Deadlines</button>
   <button class="ntab" data-v="console">☰ My Console <span class="badge-n" id="consBadge">0</span></button>
   <button class="ntab" data-v="learn">🎓 Internships &amp; Courses</button>
+  <button class="ntab" data-v="super">🛡 Supervision</button>
 </div></nav>
 
 <div class="wrap">
@@ -513,6 +525,27 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <div class="egrid" id="elecGlobalGrid"></div>
 </div>
 
+<!-- ═══════════ SUPERVISION (creator-only) ═══════════ -->
+<div class="view" id="v-super">
+  <div class="sect-h"><h2>🛡 Supervision</h2><span class="sub">creator-only — live monitoring &amp; access / activity log</span></div>
+  <div id="supLock" class="sup-lock">
+    <div class="info-box">Enter the supervisor code to open monitoring.</div>
+    <input id="supCode" type="password" placeholder="supervisor code" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="supEnter" class="gold-btn">Unlock monitoring</button>
+    <div id="supMsg" class="auth-msg"></div>
+  </div>
+  <div id="supBody" style="display:none">
+    <div class="info-box">Live feed of every login, denied attempt and event action across <b>all users and devices</b>. The log below is this device only.</div>
+    <div class="sup-hook">
+      <code id="supHookUrl"></code>
+      <button class="abtn" id="supOpen">↗ Open live feed</button>
+      <button class="abtn" id="supCopy">⧉ Copy link</button>
+    </div>
+    <div class="sect-h" style="margin-top:6px"><h2 style="font-size:15px">Activity · this device</h2><span class="sub">logins, denied attempts &amp; event actions</span></div>
+    <div class="sup-feed" id="supFeed"></div>
+  </div>
+</div>
+
 <!-- ═══════════ TIMELINE ═══════════ -->
 <div class="view" id="v-timeline">
   <div class="sect-h"><h2>Month-by-month plan</h2><span class="sub">upcoming events by start date · click any row to open it</span></div>
@@ -606,9 +639,8 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
     <button id="cgLogClose" class="auth-x">✕</button>
     <div class="auth-inner">
       <div class="auth-brand">⚓ HELM</div>
-      <div class="auth-title">Access log · this device</div>
-      <div class="auth-sub">Logins recorded in this browser.</div>
-      <div id="cgLogList" class="cglog"></div>
+      <div class="auth-title">Session</div>
+      <div class="auth-sub" id="cgWhoSub">Signed in.</div>
       <button id="cgLogout" class="abtn">Log out</button>
     </div>
   </div>
@@ -1248,6 +1280,8 @@ function bindCards(root){
   root.querySelectorAll(".st-sel").forEach(sel=>sel.addEventListener("change",()=>{
     const id=sel.dataset.id;
     if(sel.value)S.st[id]=sel.value;else delete S.st[id];
+    const ev=EVENTS.find(x=>x.id===id);
+    cgActivity(sel.value?"tracked event":"untracked event",(ev?ev.name:id)+(sel.value?" → "+(STLBL[sel.value]||sel.value):""));
     save();rerender();
   }));
   root.querySelectorAll(".note-btn").forEach(b=>b.addEventListener("click",()=>{
@@ -1428,6 +1462,17 @@ function renderElec(){
   fill("#elecIndiaGrid",sortByDate(el.filter(e=>e.region==="india")));
   fill("#elecGlobalGrid",sortByDate(el.filter(e=>e.region!=="gcc"&&e.region!=="india")));
 }
+function hookViewUrl(){try{const u=new URL(CG_WEBHOOK);if(/webhook\.site$/.test(u.hostname)){const id=u.pathname.replace(/^\//,"").split("/")[0];return u.origin+"/#!/view/"+id;}}catch(_){}return CG_WEBHOOK;}
+function renderSuper(){
+  const lock=$("#supLock"),body=$("#supBody");if(!lock||!body)return;
+  if(!cgAdmin||!superUnlocked){lock.style.display="";body.style.display="none";if(cgAdmin)setTimeout(()=>{const i=$("#supCode");if(i)i.focus();},40);return;}
+  lock.style.display="none";body.style.display="";
+  $("#supHookUrl").textContent=CG_WEBHOOK;
+  $("#supFeed").innerHTML=cgLog().map(d=>{
+    const act=d.denied?("⛔ denied code: "+(d.attempted||"")):d.action?(d.action+(d.detail?" — "+d.detail:"")):"signed in";
+    return `<div class="sup-row"><div><span class="u">${d.user||"?"}</span> · ${act}<div class="dv">${prettyDevice(d)}</div></div><div class="tm">${new Date(d.when).toLocaleString()}</div></div>`;
+  }).join("")||'<div style="padding:14px;color:var(--mu)">No activity recorded on this device yet.</div>';
+}
 
 /* ── DASHBOARD ── */
 function allDeadlines(){
@@ -1547,6 +1592,7 @@ function switchView(v){
   $$(".view").forEach(x=>x.classList.remove("on"));
   $("#v-"+v).classList.add("on");
   rerender();
+  cgActivity("opened section",v);
 }
 function rerender(){
   if(currentView==="dash")renderDash();
@@ -1557,6 +1603,7 @@ function rerender(){
   else if(currentView==="uae")renderUAE();
   else if(currentView==="global")renderGlobal();
   else if(currentView==="elec")renderElec();
+  else if(currentView==="super")renderSuper();
   else if(currentView==="timeline")renderTimeline();
   else if(currentView==="deadlines")renderDeadlines();
   else if(currentView==="console")renderConsole();
@@ -1725,16 +1772,19 @@ _ael("authLogout",async()=>{if(sb)await sb.auth.signOut();user=null;updateAuthBt
 /* ── ACCESS-CODE GATE (replaces account login) ── */
 /* Each code → {name, tabs}. tabs:"*" = full access; otherwise the list of nav tabs this user may open. */
 const CODES={
-  "sreeragmr03":{name:"SREERAG M R",tabs:"*"},
+  "sreeragmr03":{name:"SREERAG M R",tabs:"*",admin:true},
   "amarnath10":{name:"AMARNATH SURESH",tabs:["hack","india","global","elec"]},
   "navami25":{name:"NAVAMI SUTHESH",tabs:["hack","india","global","elec"]}
 };
+const SUPER_CODE="siniravi@2004"; /* second code gating the Supervision section */
 let cgUser=null; /* in-memory only, never persisted -> access code required on every entry */
 let cgTabs="*"; /* allowed nav tabs for the current user */
+let cgAdmin=false; /* creator (full access) — only one who sees Supervision */
+let superUnlocked=false; /* supervisor code entered this session */
 function applyAccess(){
   const ok=v=>cgTabs==="*"||cgTabs.includes(v);
-  $$(".ntab").forEach(b=>{b.style.display=ok(b.dataset.v)?"":"none";});
-  if(!ok(currentView)){const first=$$(".ntab").find(b=>b.style.display!=="none");if(first)switchView(first.dataset.v);}
+  $$(".ntab").forEach(b=>{let vis=ok(b.dataset.v);if(b.dataset.v==="super")vis=vis&&cgAdmin;b.style.display=vis?"":"none";});
+  if(!ok(currentView)||(currentView==="super"&&!cgAdmin)){const first=$$(".ntab").find(b=>b.style.display!=="none");if(first)switchView(first.dataset.v);}
 }
 const CG_WEBHOOK=(localStorage.getItem("cg_webhook")||"https://webhook.site/d319b8bb-e636-4af6-9e1a-b4f1af87f258").trim(); /* baked owner webhook; override on any device via localStorage.setItem('cg_webhook', url) */
 function deviceInfo(){const n=navigator;return{when:new Date().toISOString(),ua:n.userAgent,platform:(n.userAgentData&&n.userAgentData.platform)||n.platform||"",lang:n.language||"",tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||"",screen:screen.width+"x"+screen.height,viewport:innerWidth+"x"+innerHeight,touch:(n.maxTouchPoints||0)>0};}
@@ -1742,6 +1792,13 @@ function prettyDevice(d){const ua=d.ua||"";let b="Browser";if(/edg/i.test(ua))b=
 function cgLog(){try{return JSON.parse(localStorage.getItem("cg_log")||"[]");}catch(_){return[];}}
 function recordLogin(name){const d=deviceInfo();d.user=name;d.summary=name+" · "+prettyDevice(d)+" · "+new Date(d.when).toLocaleString()+" · "+d.tz;const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,100)));if(CG_WEBHOOK){try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});}catch(_){}}return d;}
 function recordDenied(code){const d=deviceInfo();d.user="DENIED";d.denied=true;d.attempted=code;d.summary="⛔ DENIED code: "+code+" · "+prettyDevice(d)+" · "+new Date(d.when).toLocaleString()+" · "+d.tz;const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,100)));if(CG_WEBHOOK){try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});}catch(_){}}}
+function cgActivity(action,detail){ /* records a supervised user's activity to this device + live webhook; creator's own actions are not logged */
+  if(!cgUser||cgAdmin)return;
+  const d=deviceInfo();d.user=cgUser;d.action=action;if(detail)d.detail=detail;
+  d.summary=cgUser+" · "+action+(detail?": "+detail:"")+" · "+new Date(d.when).toLocaleString();
+  const log=cgLog();log.unshift(d);localStorage.setItem("cg_log",JSON.stringify(log.slice(0,250)));
+  if(CG_WEBHOOK){try{fetch(CG_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});}catch(_){}}
+}
 function showWho(){const b=$("#btnWho");if(!b)return;const name=cgUser;if(name){b.style.display="inline-flex";b.textContent="👤 "+name;}else b.style.display="none";}
 function codeGateInit(){
   showWho();
@@ -1751,18 +1808,22 @@ function codeGateInit(){
 }
 function cgUnlock(code){
   const u=CODES[code];
-  cgUser=u.name; cgTabs=u.tabs;
+  cgUser=u.name; cgTabs=u.tabs; cgAdmin=!!u.admin; superUnlocked=false;
   const d=recordLogin(u.name);
   document.body.classList.remove("gated");$("#codeGate").style.display="none";showWho();applyAccess();
   const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
 }
 function cgTry(){const raw=($("#cgInput").value||"").trim().toLowerCase();if(CODES[raw]){$("#cgMsg").textContent="";cgUnlock(raw);}else{if(raw)recordDenied(raw);$("#cgMsg").textContent="Invalid access code — entry denied.";$("#cgInput").value="";$("#cgInput").focus();}}
-function openAccessLog(){const m=$("#cgLogModal");if(!m)return;$("#cgLogList").innerHTML=cgLog().map(d=>`<div class="cglog-row"><div><b>${d.user||"?"}</b>${d.denied?' · tried: '+(d.attempted||''):''} · ${prettyDevice(d)}</div><div class="cglog-when">${new Date(d.when).toLocaleString()} · ${d.tz}</div></div>`).join("")||'<div class="gate-note">No logins recorded on this device yet.</div>';m.style.display="flex";}
+function openAccessLog(){const m=$("#cgLogModal");if(!m)return;const s=$("#cgWhoSub");if(s)s.innerHTML="Signed in as <b>"+(cgUser||"—")+"</b>."+(cgAdmin?" Open the Supervision tab for monitoring.":"");m.style.display="flex";}
 _ael("cgEnter",cgTry);
 {const i=$("#cgInput");if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter")cgTry();});}
 _ael("btnWho",openAccessLog);
 _ael("cgLogClose",()=>{$("#cgLogModal").style.display="none";});
-_ael("cgLogout",()=>{cgUser=null;cgTabs="*";$$(".ntab").forEach(b=>b.style.display="");$("#cgLogModal").style.display="none";codeGateInit();});
+_ael("cgLogout",()=>{cgUser=null;cgTabs="*";cgAdmin=false;superUnlocked=false;$$(".ntab").forEach(b=>b.style.display="");$("#cgLogModal").style.display="none";codeGateInit();});
+_ael("supEnter",()=>{const v=($("#supCode").value||"").trim().toLowerCase();if(v===SUPER_CODE){superUnlocked=true;$("#supMsg").textContent="";$("#supCode").value="";renderSuper();}else{$("#supMsg").textContent="Incorrect supervisor code.";$("#supCode").value="";}});
+{const i=$("#supCode");if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter")$("#supEnter").click();});}
+_ael("supOpen",()=>window.open(hookViewUrl(),"_blank","noopener"));
+_ael("supCopy",()=>{try{navigator.clipboard.writeText(CG_WEBHOOK);}catch(_){}const b=$("#supCopy");if(b){const t=b.textContent;b.textContent="✓ Copied";setTimeout(()=>b.textContent=t,1400);}});
 
 initStats();refreshBadges();renderDash();pullFeed(false);codeGateInit();
 </script>
