@@ -294,39 +294,6 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   .cd-form .fld{flex:1 1 100%}
 }
 @media(max-width:400px){h1.brand{font-size:19px}.stat .n{font-size:18px}}
-/* ── VAULT-UNLOCK FX — cinematic secure-vault sequence ── */
-#vaultFx{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 36%,#13233f 0%,#070e1b 58%,#03060c 100%);font-family:ui-monospace,Menlo,Consolas,monospace}
-#vaultFx.on{display:flex}
-#vaultFx.out{animation:vfxfade .6s ease forwards}
-@keyframes vfxfade{to{opacity:0;visibility:hidden}}
-#vaultFx::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;pointer-events:none;z-index:4}
-#vaultFx::after{content:"";position:absolute;width:170vmax;height:170vmax;left:50%;top:34%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(94,196,255,.11),transparent 22%);animation:vfxradar 3.4s linear infinite;pointer-events:none;z-index:1}
-@keyframes vfxradar{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.vfx-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,244,214,.95),rgba(255,244,214,.18) 34%,transparent 60%);opacity:0;pointer-events:none;z-index:3}
-.vfx-flash.go{animation:vfxflash .75s ease-out}
-@keyframes vfxflash{0%{opacity:0}22%{opacity:.92}100%{opacity:0}}
-.vfx-wrap{position:relative;z-index:2;width:min(540px,92vw);text-align:center}
-.vfx-stage{width:300px;height:300px;margin:0 auto 4px}
-.vd{width:300px;height:300px;display:block;filter:drop-shadow(0 20px 46px rgba(0,0,0,.65))}
-.vd-interior{opacity:.4;animation:vfxglow 2.4s ease-in-out infinite}
-@keyframes vfxglow{0%,100%{opacity:.35}50%{opacity:.62}}
-.vd-door{transform-origin:32px 150px;transition:transform 1.05s cubic-bezier(.68,.02,.3,1),filter .8s}
-.vd.open .vd-door{transform:scaleX(.1);filter:brightness(1.2)}
-.vd-wheel{transform-origin:150px 150px;transition:transform 1.5s cubic-bezier(.45,.05,.2,1)}
-.vd.unlocking .vd-wheel{transform:rotate(455deg)}
-.vd-bolts{transform-origin:150px 150px;transition:transform .55s cubic-bezier(.5,0,.4,1)}
-.vd.unlocking .vd-bolts{transform:scale(.8)}
-.vd-sheen{transform-origin:150px 150px;animation:vfxsheen 7s linear infinite;mix-blend-mode:screen;opacity:.55}
-@keyframes vfxsheen{to{transform:rotate(360deg)}}
-.vfx-bar{position:relative;height:7px;border-radius:5px;background:rgba(255,255,255,.07);border:1px solid rgba(212,160,70,.25);overflow:hidden;margin:0 auto;max-width:360px}
-.vfx-bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#b9812f,var(--gold),#ffe6a6);box-shadow:0 0 12px rgba(212,160,70,.7)}
-.vfx-pct{margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--gold2)}
-.vfx-log{margin-top:12px;font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#86e6a2;text-align:left;min-height:94px;text-shadow:0 0 8px rgba(80,220,120,.35)}
-.vfx-log b{color:#eafff0}
-.vfx-status{margin-top:12px;font:800 16px/1.35 system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;min-height:22px}
-.vfx-status.granted{color:#5ff0a0;text-shadow:0 0 20px rgba(95,240,160,.6);border:1px solid rgba(95,240,160,.5);border-radius:8px;padding:8px 14px;display:inline-block;animation:vfxstamp .5s cubic-bezier(.2,1.4,.4,1)}
-@keyframes vfxstamp{0%{transform:scale(1.5);opacity:0}100%{transform:scale(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.vd-door,.vd-wheel,.vd-bolts,.vd-sheen,.vd-interior,#vaultFx::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -632,56 +599,6 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
       <div id="cgMsg" class="auth-msg"></div>
     </div>
     <div class="auth-foot">🔒 Authorised users only · every entry is logged</div>
-  </div>
-</div>
-<div id="vaultFx">
-  <div class="vfx-flash"></div>
-  <div class="vfx-wrap">
-    <div class="vfx-stage">
-      <svg id="vd" class="vd" viewBox="0 0 300 300" aria-hidden="true">
-        <defs>
-          <radialGradient id="vdsteel" cx="40%" cy="32%" r="80%"><stop offset="0" stop-color="#9aa7b8"/><stop offset=".5" stop-color="#46515f"/><stop offset="1" stop-color="#1b2430"/></radialGradient>
-          <radialGradient id="vddisc" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#5d6978"/><stop offset=".7" stop-color="#28313d"/><stop offset="1" stop-color="#161d27"/></radialGradient>
-          <linearGradient id="vdframe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#525c69"/><stop offset=".5" stop-color="#2a333f"/><stop offset="1" stop-color="#0c1017"/></linearGradient>
-          <linearGradient id="vdbolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dde5"/><stop offset=".5" stop-color="#99a3af"/><stop offset="1" stop-color="#5a6573"/></linearGradient>
-          <radialGradient id="vdbrass" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#f3d593"/><stop offset=".5" stop-color="#c89a46"/><stop offset="1" stop-color="#6e511d"/></radialGradient>
-          <radialGradient id="vdint" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff7df"/><stop offset=".35" stop-color="rgba(255,228,150,.6)"/><stop offset=".7" stop-color="rgba(110,230,170,.2)"/><stop offset="1" stop-color="transparent"/></radialGradient>
-          <linearGradient id="vdsheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="transparent"/><stop offset=".5" stop-color="rgba(255,255,255,.42)"/><stop offset="1" stop-color="transparent"/></linearGradient>
-          <clipPath id="vdclip"><circle cx="150" cy="150" r="116"/></clipPath>
-        </defs>
-        <circle class="vd-interior" cx="150" cy="150" r="118" fill="url(#vdint)"/>
-        <circle cx="150" cy="150" r="146" fill="url(#vdframe)"/>
-        <circle cx="150" cy="150" r="140" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="2"/>
-        <circle cx="150" cy="150" r="124" fill="#070c15"/>
-        <g class="vd-door">
-          <circle cx="150" cy="150" r="118" fill="url(#vdsteel)" stroke="#0c121b" stroke-width="2"/>
-          <circle cx="150" cy="150" r="112" fill="none" stroke="rgba(174,184,198,.3)" stroke-width="1.5"/>
-          <circle cx="150" cy="150" r="97" fill="none" stroke="rgba(8,12,20,.55)" stroke-width="3"/>
-          <circle cx="150" cy="150" r="80" fill="url(#vddisc)" stroke="rgba(174,184,198,.25)" stroke-width="1.5"/>
-          <g fill="url(#vdbolt)" stroke="#0c121b" stroke-width=".6">
-            <circle cx="150" cy="40" r="3" transform="rotate(0 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(30 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(60 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(90 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(120 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(150 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(180 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(210 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(240 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(270 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(300 150 150)"/><circle cx="150" cy="40" r="3" transform="rotate(330 150 150)"/>
-          </g>
-          <g class="vd-bolts" fill="url(#vdbolt)" stroke="#0c121b" stroke-width="1">
-            <rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(0 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(45 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(90 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(135 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(180 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(225 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(270 150 150)"/><rect x="145" y="16" width="10" height="30" rx="3" transform="rotate(315 150 150)"/>
-          </g>
-          <g class="vd-sheen" clip-path="url(#vdclip)"><rect x="30" y="138" width="240" height="26" fill="url(#vdsheen)"/></g>
-          <g class="vd-wheel">
-            <circle cx="150" cy="150" r="56" fill="none" stroke="url(#vdbolt)" stroke-width="11"/>
-            <g stroke="url(#vdbolt)" stroke-width="9" stroke-linecap="round">
-              <line x1="150" y1="150" x2="150" y2="98" transform="rotate(0 150 150)"/><line x1="150" y1="150" x2="150" y2="98" transform="rotate(72 150 150)"/><line x1="150" y1="150" x2="150" y2="98" transform="rotate(144 150 150)"/><line x1="150" y1="150" x2="150" y2="98" transform="rotate(216 150 150)"/><line x1="150" y1="150" x2="150" y2="98" transform="rotate(288 150 150)"/>
-            </g>
-            <circle cx="150" cy="150" r="22" fill="url(#vdbrass)" stroke="#5a4418" stroke-width="2"/>
-            <circle cx="150" cy="150" r="6" fill="#3a2c12"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-    <div class="vfx-hud">
-      <div class="vfx-bar"><i id="vfxFill"></i></div>
-      <div class="vfx-pct" id="vfxPct">0%</div>
-      <div class="vfx-log" id="vfxLog"></div>
-      <div class="vfx-status" id="vfxStatus">INITIALIZING SECURE CHANNEL</div>
-    </div>
   </div>
 </div>
 <div id="cgLogModal" class="auth-modal">
@@ -1832,42 +1749,12 @@ function codeGateInit(){
   document.body.classList.add("gated");$("#codeGate").style.display="flex";
   const i=$("#cgInput");if(i)setTimeout(()=>i.focus(),60);
 }
-function rndhex(n){let s="";for(let k=0;k<n;k++)s+="0123456789ABCDEF"[Math.random()*16|0];return s;}
-function playVaultFx(name,done){
-  const fx=$("#vaultFx"),vd=$("#vd"),log=$("#vfxLog"),st=$("#vfxStatus"),fill=$("#vfxFill"),pct=$("#vfxPct"),flash=fx&&fx.querySelector(".vfx-flash");
-  if(!fx){done&&done();return;}
-  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  log.innerHTML="";fill.style.width="0%";pct.textContent="0%";if(flash)flash.classList.remove("go");
-  vd.classList.remove("unlocking","open");st.className="vfx-status";st.textContent="INITIALIZING SECURE CHANNEL";
-  fx.classList.remove("out");fx.classList.add("on");
-  if(reduce){st.textContent="Access granted — Welcome, "+name;st.className="vfx-status granted";setTimeout(()=>{fx.classList.remove("on");done&&done();},650);return;}
-  const lines=[
-    "› secure channel  AES-256-GCM … <b>OK</b>",
-    "› keycard token 0x"+rndhex(10)+" … <b>VERIFIED</b>",
-    "› biometric signature … <b>MATCH</b>",
-    "› decrypting vault keyring …"
-  ];
-  let i=0;
-  const addLine=()=>{ if(i<lines.length){log.innerHTML+=(i?"<br>":"")+lines[i];i++;setTimeout(addLine,430);} else decrypt(); };
-  function decrypt(){ st.textContent="DECRYPTING VAULT KEYRING"; let p=0;
-    const t=setInterval(()=>{ p+=(100-p)*0.14+1.5; if(p>=100){p=100;clearInterval(t);disengage();} fill.style.width=p.toFixed(0)+"%";pct.textContent=p.toFixed(0)+"%"; },55); }
-  function disengage(){
-    st.textContent="DISENGAGING LOCK BOLTS"; vd.classList.add("unlocking");
-    setTimeout(()=>{ st.textContent="OPENING VAULT DOOR"; vd.classList.add("open"); if(flash)flash.classList.add("go"); },820);
-    setTimeout(()=>{ st.innerHTML="✓ ACCESS GRANTED — WELCOME, "+name.toUpperCase(); st.className="vfx-status granted"; },1650);
-    setTimeout(()=>{ fx.classList.add("out"); setTimeout(()=>{fx.classList.remove("on","out");done&&done();},580); },2650);
-  }
-  setTimeout(addLine,320);
-}
 function cgUnlock(code){
   const u=CODES[code];
   cgUser=u.name; cgTabs=u.tabs;
   const d=recordLogin(u.name);
-  $("#codeGate").style.display="none";
-  playVaultFx(u.name,()=>{
-    document.body.classList.remove("gated");showWho();applyAccess();
-    const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
-  });
+  document.body.classList.remove("gated");$("#codeGate").style.display="none";showWho();applyAccess();
+  const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
 }
 function cgTry(){const raw=($("#cgInput").value||"").trim().toLowerCase();if(CODES[raw]){$("#cgMsg").textContent="";cgUnlock(raw);}else{if(raw)recordDenied(raw);$("#cgMsg").textContent="Invalid access code — entry denied.";$("#cgInput").value="";$("#cgInput").focus();}}
 function openAccessLog(){const m=$("#cgLogModal");if(!m)return;$("#cgLogList").innerHTML=cgLog().map(d=>`<div class="cglog-row"><div><b>${d.user||"?"}</b>${d.denied?' · tried: '+(d.attempted||''):''} · ${prettyDevice(d)}</div><div class="cglog-when">${new Date(d.when).toLocaleString()} · ${d.tz}</div></div>`).join("")||'<div class="gate-note">No logins recorded on this device yet.</div>';m.style.display="flex";}
