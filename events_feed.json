@@ -1325,6 +1325,191 @@
     }
    ],
    "est": true
+  },
+  {
+   "id": "iros27",
+   "name": "IEEE/RSJ IROS 2027 — Florence",
+   "org": "IEEE RAS / RSJ",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇮🇹",
+   "country": "Italy",
+   "city": "Florence",
+   "start": "2027-09-27",
+   "end": "2027-10-01",
+   "dateText": "27 Sep–1 Oct 2027",
+   "year": "2027",
+   "free": false,
+   "field": "robotics",
+   "what": "Submit / present a paper at a top robotics conference — open to all, incl. students. CFP still open.",
+   "desc": "IEEE/RSJ International Conference on Intelligent Robots and Systems at Fortezza da Basso. Theme: 'Human-Centric Robots for Sustainable Life'. Full technical paper programme; student travel grants typical.",
+   "fee": "Delegate; IEEE/RSJ student rates",
+   "url": "https://2027.ieee-iros.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Paper deadline ~Mar 2027 (est.) — confirm on 2027.ieee-iros.org"
+    }
+   ]
+  },
+  {
+   "id": "icra27",
+   "name": "IEEE ICRA 2027 — Seoul",
+   "org": "IEEE Robotics & Automation Society",
+   "type": "conference",
+   "region": "asia",
+   "flag": "🇰🇷",
+   "country": "South Korea",
+   "city": "Seoul",
+   "start": "2027-05-24",
+   "end": "2027-05-28",
+   "dateText": "24–28 May 2027",
+   "year": "2027",
+   "free": false,
+   "field": "robotics",
+   "what": "Present an accepted paper or enter the on-site robot competitions at the flagship robotics conference.",
+   "desc": "IEEE International Conference on Robotics and Automation. Paper submission closed (deadline 15 Sep 2026); accepted authors present, and student-friendly robot challenges/competitions run on site.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://2027.ieee-icra.org",
+   "deadlines": [
+    {
+     "t": "Present",
+     "txt": "Main paper submission closed; final papers due ~6 Mar 2027"
+    }
+   ]
+  },
+  {
+   "id": "aiaascitech28",
+   "name": "AIAA SciTech Forum 2028",
+   "org": "AIAA",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Orlando, FL",
+   "start": "2028-01-10",
+   "end": "2028-01-14",
+   "dateText": "10–14 Jan 2028",
+   "year": "2028",
+   "free": false,
+   "field": "aerospace",
+   "what": "Submit an abstract / present a paper, or join the student competitions, at AIAA's flagship aerospace forum.",
+   "desc": "The world's largest aerospace R&D technical forum (aeronautics, space, defence) at the Hyatt Regency Orlando. Abstract call opens ~mid-2027; strong student programme & competitions.",
+   "fee": "Delegate; AIAA student rates",
+   "url": "https://scitech.aiaa.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstracts ~mid-2027 (est.) — confirm on scitech.aiaa.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "idetc27",
+   "name": "ASME IDETC-CIE 2027 — Philadelphia",
+   "org": "ASME",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Philadelphia, PA",
+   "start": "2027-08-01",
+   "end": "2027-08-04",
+   "dateText": "1–4 Aug 2027",
+   "year": "2027",
+   "free": false,
+   "field": "mechanical",
+   "what": "Submit a full paper on design, dynamics, manufacturing or CIE — open to all, incl. students. CFP open.",
+   "desc": "ASME International Design Engineering Technical Conferences & Computers and Information in Engineering Conference at the Philadelphia Marriott Downtown. Many tracks (AVT, DAC, DFMLC, CIE...).",
+   "fee": "Delegate; ASME student rates",
+   "url": "https://event.asme.org/IDETC-CIE",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2027-02-22",
+     "txt": "Full-length papers due 22 Feb 2027; presentation abstracts 22 Mar 2027"
+    }
+   ]
+  },
+  {
+   "id": "pesgm27",
+   "name": "IEEE PES General Meeting 2027 — San Francisco",
+   "org": "IEEE Power & Energy Society",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Francisco, CA",
+   "start": "2027-07-25",
+   "end": "2027-07-29",
+   "dateText": "25–29 Jul 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present a paper on power & energy systems — open to all, incl. students. CFP open.",
+   "desc": "IEEE PES's flagship meeting (grid, renewables, power electronics, smart grid) at the Hilton San Francisco Union Square. Student programme & paper contest.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://pes-gm.org/2027-san-francisco/",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Call for papers open — see pes-gm.org/2027-san-francisco"
+    }
+   ]
+  },
+  {
+   "id": "aiche27",
+   "name": "AIChE Annual Meeting 2027",
+   "org": "American Institute of Chemical Engineers",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "USA (venue TBC)",
+   "start": "2027-10-31",
+   "end": "2027-11-04",
+   "dateText": "31 Oct–4 Nov 2027",
+   "year": "2027",
+   "free": false,
+   "field": "chemical",
+   "what": "Submit an abstract / present at the premier chemical-engineering technical meeting; dedicated student programming.",
+   "desc": "The main annual forum for chemical engineers — reaction engineering, process systems, materials, energy, bio. Large student programme (paper & poster competitions). Venue to be confirmed.",
+   "fee": "Delegate; AIChE student rates",
+   "url": "https://www.aiche.org/conferences/aiche-annual-meeting",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstract call ~spring 2027 (est.) — confirm on aiche.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "cvpr27",
+   "name": "CVPR 2027 — Seattle",
+   "org": "CVF / IEEE",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Seattle, WA",
+   "start": "2027-06-22",
+   "end": "2027-06-25",
+   "dateText": "22–25 Jun 2027 (workshops 20–21)",
+   "year": "2027",
+   "free": false,
+   "field": "software",
+   "what": "Present an accepted paper or enter the many open workshop challenges at the top computer-vision conference.",
+   "desc": "IEEE/CVF Conference on Computer Vision and Pattern Recognition. Main paper submission closed (16 Nov 2026); numerous student-enterable workshop challenges/competitions open in early 2027.",
+   "fee": "Delegate; student rates",
+   "url": "https://cvpr.thecvf.com/Conferences/2027",
+   "deadlines": [
+    {
+     "t": "Compete",
+     "txt": "Workshop challenge calls ~early 2027 — see cvpr.thecvf.com"
+    }
+   ]
   }
  ]
 }
