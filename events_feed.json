@@ -1510,6 +1510,274 @@
      "txt": "Workshop challenge calls ~early 2027 — see cvpr.thecvf.com"
     }
    ]
+  },
+  {
+   "id": "pennapps27",
+   "name": "PennApps XXVII",
+   "org": "University of Pennsylvania",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Philadelphia, PA",
+   "start": "2027-02-05",
+   "end": "2027-02-07",
+   "dateText": "5–7 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply and build at the nation's oldest college hackathon (team project in ~36 hours).",
+   "desc": "UPenn's flagship student hackathon. Priority & regular application rounds (regular ~6 Jan 2027).",
+   "fee": "FREE",
+   "url": "https://pennapps.com",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "d": "2027-01-06",
+     "txt": "Regular round ~6 Jan 2027 — verify on pennapps.com"
+    }
+   ]
+  },
+  {
+   "id": "boilermake14",
+   "name": "BoilerMake XIV — Purdue",
+   "org": "Purdue University",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "West Lafayette, IN",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "dateText": "22–24 Jan 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build a project in ~36 hours at Purdue's flagship student hackathon (MLH 2027 season).",
+   "desc": "Purdue University's annual hackathon, open to student hackers. An MLH 2027 Hackathon Season event.",
+   "fee": "FREE",
+   "url": "https://boilermake.org",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications via boilermake.org / MLH"
+    }
+   ]
+  },
+  {
+   "id": "tartanhacks27",
+   "name": "TartanHacks 2027 — CMU",
+   "org": "Carnegie Mellon University (ScottyLabs)",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Pittsburgh, PA",
+   "start": "2027-02-05",
+   "end": "2027-02-06",
+   "dateText": "5–6 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build a project at CMU's flagship student hackathon, run by ScottyLabs.",
+   "desc": "Carnegie Mellon's annual hackathon. Open to student hackers; registration via tartanhacks.com.",
+   "fee": "FREE",
+   "url": "https://tartanhacks.com",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Registration via tartanhacks.com"
+    }
+   ]
+  },
+  {
+   "id": "uofthacks12",
+   "name": "UofTHacks 12 — Toronto",
+   "org": "University of Toronto",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇨🇦",
+   "country": "Canada",
+   "city": "Toronto, ON",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "dateText": "15–17 Jan 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply and build at the University of Toronto's flagship in-person student hackathon.",
+   "desc": "U of T's annual student hackathon, open to student hackers.",
+   "fee": "FREE",
+   "url": "https://uofthacks.com",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications via uofthacks.com"
+    }
+   ]
+  },
+  {
+   "id": "conuhacks11",
+   "name": "ConUHacks XI — Concordia",
+   "org": "HackConcordia",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇨🇦",
+   "country": "Canada",
+   "city": "Montreal, QC",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "dateText": "6–7 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build a project in 24 hours; register solo or as a team of up to 4. Open now.",
+   "desc": "Concordia University's annual in-person hackathon (HackConcordia). Free — food, swag & workshops. Open to students and recent (6-month) grads.",
+   "fee": "FREE",
+   "url": "https://www.conuhacks.io",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Registration open — register.conuhacks.io"
+    }
+   ]
+  },
+  {
+   "id": "eclipse7",
+   "name": "ECLIPSE 7.0 — Thapar Institute",
+   "org": "Thapar Institute of Engineering & Technology",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Patiala, Punjab",
+   "start": "2027-04-03",
+   "end": "2027-04-04",
+   "dateText": "3–4 Apr 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build in-person as a team of 2–5 at Thapar's student hackathon (registration on Devfolio).",
+   "desc": "In-person student hackathon at Thapar Institute, Patiala. Registration window ~15 Feb–20 Mar 2027 on Devfolio.",
+   "fee": "FREE",
+   "url": "https://www.google.com/search?q=ECLIPSE+7.0+hackathon+Thapar+Devfolio",
+   "deadlines": [
+    {
+     "t": "Register",
+     "d": "2027-03-20",
+     "txt": "Registration ~15 Feb–20 Mar 2027 (est.) — verify on Devfolio"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "diversion2k27",
+   "name": "Diversion 2k27 — IEM Kolkata",
+   "org": "IEM-ACM Student Chapter",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Kolkata",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "dateText": "6–7 Mar 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build as a team of 1–4 at the IEM-ACM Student Chapter's annual hackathon (on Devfolio).",
+   "desc": "Annual student hackathon by the IEM-ACM Student Chapter, Kolkata. Free; registration on Devfolio.",
+   "fee": "FREE",
+   "url": "https://www.google.com/search?q=Diversion+2k27+IEM+hackathon+Devfolio",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Registration on Devfolio (est.) — verify on the event page"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "urc27",
+   "name": "University Rover Challenge 2027",
+   "org": "The Mars Society",
+   "type": "competition",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Hanksville, Utah (MDRS)",
+   "defence": false,
+   "start": "2027-06-02",
+   "end": "2027-06-05",
+   "dateText": "Finals 2–5 Jun 2027",
+   "year": "2027",
+   "free": false,
+   "field": "robotics",
+   "what": "Design & build a Mars rover as a university team; finals at the Mars Desert Research Station.",
+   "desc": "The premier student Mars-rover competition. 2027 registration closed (was Oct 2026); next cycle registers ~Oct 2027. Finals 2–5 Jun 2027 in Utah.",
+   "fee": "Application + event fees",
+   "url": "https://urc.marssociety.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "2027 reg closed; next cycle registers ~Oct 2027 (est.)"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "dbf27",
+   "name": "AIAA Design/Build/Fly 2027",
+   "org": "AIAA",
+   "type": "competition",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Tucson, AZ",
+   "start": "2027-04-15",
+   "end": "2027-04-18",
+   "dateText": "15–18 Apr 2027",
+   "year": "2027",
+   "free": false,
+   "field": "aerospace",
+   "what": "Design, build & fly a radio-controlled aircraft to a yearly mission as a university team.",
+   "desc": "AIAA's 31st Design/Build/Fly fly-off at Tucson. 2027 mission: UAV with a towed sensor. 2027 proposals closed (Oct 2026); next cycle proposals ~fall 2027.",
+   "fee": "Team registration + AIAA student membership",
+   "url": "https://www.aiaa.org/dbf",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "2027 proposals closed; next cycle ~fall 2027 (est.)"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "robocup27",
+   "name": "RoboCup 2027 — Nuremberg",
+   "org": "RoboCup Federation",
+   "type": "competition",
+   "region": "europe",
+   "flag": "🇩🇪",
+   "country": "Germany",
+   "city": "Nuremberg",
+   "start": null,
+   "end": null,
+   "dateText": "~Jun/Jul 2027 (host confirmed)",
+   "year": "2027",
+   "free": false,
+   "field": "robotics",
+   "what": "Enter a league (soccer, rescue, @home, industrial) as a university team at the world robotics cup.",
+   "desc": "The flagship international robotics competition. Host city Nuremberg confirmed; exact dates ~June/July 2027 to be announced. Qualification per league.",
+   "fee": "Team registration + travel",
+   "url": "https://robocup.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "League qualification windows open ~early 2027 — see robocup.org"
+    }
+   ],
+   "est": true
   }
  ]
 }
