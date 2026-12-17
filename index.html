@@ -585,13 +585,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
       <button class="abtn" id="supCopy">⧉ Copy link</button>
     </div>
     <div class="sect-h" style="margin-top:6px"><h2 style="font-size:15px">🎛 Activity cockpit</h2><span class="sub">full per-user monitoring — code-protected</span></div>
-    <div id="ckLock" class="sup-lock">
-      <div class="info-box">Enter the cockpit code to open full monitoring.</div>
-      <input id="ckCode" type="password" placeholder="cockpit code" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button id="ckEnter" class="gold-btn">Open cockpit</button>
-      <div id="ckMsg" class="auth-msg"></div>
-    </div>
-    <div id="ckBody" style="display:none">
+    <div id="ckBody">
       <div class="ck-stats" id="ckStats"></div>
       <div class="sect-h" style="margin-top:6px"><h2 style="font-size:15px">By user</h2></div>
       <div id="ckUsers"></div>
@@ -1588,9 +1582,7 @@ function renderSuper(){
 }
 function actLabel(a){return ({"opened event":"📄 opened","tracked event":"⭐ shortlisted","untracked event":"✖ removed shortlist","opened section":"📂 section","noted event":"📝 noted","viewed event":"👁 viewed"})[a]||("· "+a);}
 function renderCockpit(){
-  const lock=$("#ckLock"),body=$("#ckBody");if(!lock||!body)return;
-  if(!cockpitUnlocked){lock.style.display="";body.style.display="none";return;}
-  lock.style.display="none";body.style.display="";
+  if(!$("#ckBody"))return;
   const log=cgLog(),isLogin=d=>!d.denied&&!d.action;
   const cnt=f=>log.filter(f).length;
   const tiles=[["Total",log.length],["Logins",cnt(isLogin)],["Denied",cnt(d=>d.denied)],["Opened",cnt(d=>d.action==="opened event")],["Shortlisted",cnt(d=>d.action==="tracked event")],["Sections",cnt(d=>d.action==="opened section")]];
@@ -1662,7 +1654,7 @@ function renderTimeline(){
 /* ── DEADLINES ── */
 let dlShowPast=false;
 function renderDeadlines(){
-  const list=allDeadlines().filter(x=>dlShowPast||x.n>=0);
+  const list=allDeadlines().filter(x=>userCanSee(x.e)&&(dlShowPast||x.n>=0));
   $("#dlPastToggle").classList.toggle("on",dlShowPast);
   $("#dlPastToggle").textContent=dlShowPast?"Hide passed deadlines":"Show passed deadlines";
   $("#dlList").innerHTML=list.length?list.map(x=>`
@@ -1910,22 +1902,24 @@ _ael("authLogout",async()=>{if(sb)await sb.auth.signOut();user=null;updateAuthBt
 /* Each code → {name, tabs}. tabs:"*" = full access; otherwise the list of nav tabs this user may open. */
 const CODES={
   "sreeragmr03":{name:"SREERAG M R",tabs:"*",admin:true},
-  "amarnath10":{name:"AMARNATH SURESH",tabs:["hack","india","global","elec"]},
-  "navami25":{name:"NAVAMI SUTHESH",tabs:["hack","india","global","elec"]},
-  "alfred2006":{name:"ALFRED CHRISTEEN",tabs:["marine","learn"]}
+  "amarnath10":{name:"AMARNATH SURESH",tabs:["hack","india","global","elec","deadlines","console"]},
+  "navami25":{name:"NAVAMI SUTHESH",tabs:["hack","india","global","elec","deadlines","console"]},
+  "alfred2006":{name:"ALFRED CHRISTEEN",tabs:["marine","learn","deadlines","console"]}
 };
-const SUPER_CODE="siniravi@2004"; /* second code gating the Supervision section */
-const COCKPIT_CODE="sreerag@2006"; /* third code gating the full activity cockpit */
+const SUPER_CODE="siniravi@2004"; /* single supervisor code — opens Supervision + cockpit */
 let cgUser=null; /* in-memory only, never persisted -> access code required on every entry */
 let cgTabs="*"; /* allowed nav tabs for the current user */
 let cgAdmin=false; /* creator (full access) — only one who sees Supervision */
 let superUnlocked=false; /* supervisor code entered this session */
-let cockpitUnlocked=false; let ckFilter="all"; /* cockpit gate + stream filter */
+let ckFilter="all"; /* cockpit stream filter */
 function applyAccess(){
   const ok=v=>cgTabs==="*"||cgTabs.includes(v);
   $$(".ntab").forEach(b=>{let vis=ok(b.dataset.v);if(b.dataset.v==="super")vis=vis&&cgAdmin;b.style.display=vis?"":"none";});
   if(!ok(currentView)||(currentView==="super"&&!cgAdmin)){const first=$$(".ntab").find(b=>b.style.display!=="none");if(first)switchView(first.dataset.v);}
 }
+/* which events a user may see, by the event-browsing tabs they hold (scopes Deadlines/Console) */
+const TABPRED={all:()=>true,comp:e=>e.type==="competition"||e.type==="award",hack:e=>e.type==="hackathon",india:e=>e.region==="india",uae:e=>e.country==="UAE",global:e=>e.region==="global",elec:e=>fieldOf(e)==="electrical",marine:e=>fieldOf(e)==="marine"};
+function userCanSee(e){return cgTabs==="*"?true:cgTabs.some(t=>TABPRED[t]&&TABPRED[t](e));}
 const CG_WEBHOOK=(localStorage.getItem("cg_webhook")||"https://ntfy.sh/helm-mon-5k8r2w9q7v").trim(); /* free, non-expiring ntfy topic; override on any device via localStorage.setItem('cg_webhook', url) */
 function deviceInfo(){const n=navigator;return{when:new Date().toISOString(),ua:n.userAgent,platform:(n.userAgentData&&n.userAgentData.platform)||n.platform||"",lang:n.language||"",tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||"",screen:screen.width+"x"+screen.height,viewport:innerWidth+"x"+innerHeight,touch:(n.maxTouchPoints||0)>0};}
 function prettyDevice(d){const ua=d.ua||"";let b="Browser";if(/edg/i.test(ua))b="Edge";else if(/opr|opera/i.test(ua))b="Opera";else if(/chrome|crios/i.test(ua))b="Chrome";else if(/firefox|fxios/i.test(ua))b="Firefox";else if(/safari/i.test(ua))b="Safari";let os=d.platform||"";if(/win/i.test(os))os="Windows";else if(/android/i.test(ua))os="Android";else if(/iphone|ipad|ios/i.test(ua))os="iOS";else if(/mac/i.test(os))os="macOS";else if(/linux/i.test(os))os="Linux";return b+(os?" on "+os:"")+(d.touch?" · touch":"")+" · "+d.screen;}
@@ -1948,7 +1942,7 @@ function codeGateInit(){
 }
 function cgUnlock(code){
   const u=CODES[code];
-  cgUser=u.name; cgTabs=u.tabs; cgAdmin=!!u.admin; superUnlocked=false; cockpitUnlocked=false;
+  cgUser=u.name; cgTabs=u.tabs; cgAdmin=!!u.admin; superUnlocked=false;
   const d=recordLogin(u.name);
   document.body.classList.remove("gated");$("#codeGate").style.display="none";showWho();applyAccess();
   const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
@@ -1959,13 +1953,11 @@ _ael("cgEnter",cgTry);
 {const i=$("#cgInput");if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter")cgTry();});}
 _ael("btnWho",openAccessLog);
 _ael("cgLogClose",()=>{$("#cgLogModal").style.display="none";});
-_ael("cgLogout",()=>{cgUser=null;cgTabs="*";cgAdmin=false;superUnlocked=false;cockpitUnlocked=false;ckFilter="all";$$(".ntab").forEach(b=>b.style.display="");$("#cgLogModal").style.display="none";codeGateInit();});
+_ael("cgLogout",()=>{cgUser=null;cgTabs="*";cgAdmin=false;superUnlocked=false;ckFilter="all";$$(".ntab").forEach(b=>b.style.display="");$("#cgLogModal").style.display="none";codeGateInit();});
 _ael("supEnter",()=>{const v=($("#supCode").value||"").trim().toLowerCase();if(v===SUPER_CODE){superUnlocked=true;$("#supMsg").textContent="";$("#supCode").value="";playSupFx(()=>renderSuper());}else{$("#supMsg").textContent="Incorrect supervisor code.";$("#supCode").value="";}});
 {const i=$("#supCode");if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter")$("#supEnter").click();});}
 _ael("supOpen",()=>window.open(hookViewUrl(),"_blank","noopener"));
 _ael("supCopy",()=>{try{navigator.clipboard.writeText(CG_WEBHOOK);}catch(_){}const b=$("#supCopy");if(b){const t=b.textContent;b.textContent="✓ Copied";setTimeout(()=>b.textContent=t,1400);}});
-_ael("ckEnter",()=>{const v=($("#ckCode").value||"").trim().toLowerCase();if(v===COCKPIT_CODE){cockpitUnlocked=true;$("#ckMsg").textContent="";$("#ckCode").value="";renderCockpit();}else{$("#ckMsg").textContent="Incorrect cockpit code.";$("#ckCode").value="";}});
-{const i=$("#ckCode");if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter")$("#ckEnter").click();});}
 _ael("ckRefresh",renderCockpit);
 
 initStats();refreshBadges();renderDash();pullFeed(false);codeGateInit();
