@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-17",
  "events": [
   {
    "id": "hackwithaditya26",
@@ -1004,6 +1004,247 @@
      "txt": "Register via hackbu.org / MLH"
     }
    ]
+  },
+  {
+   "id": "spartahack12",
+   "name": "SpartaHack 12",
+   "org": "Michigan State University",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "East Lansing, MI",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "dateText": "6–7 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build a project in ~24 hours as a student team; open to current students and recent grads.",
+   "desc": "Michigan State University's annual MLH hackathon at the MSU STEM Building. An MLH 2027 Hackathon Season event.",
+   "fee": "FREE",
+   "url": "https://www.spartahack.com",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Applications via spartahack.com / MLH"
+    }
+   ]
+  },
+  {
+   "id": "mchacks14",
+   "name": "McHacks 14",
+   "org": "McGill University",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇨🇦",
+   "country": "Canada",
+   "city": "Montreal, QC",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "dateText": "16–17 Jan 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply and build at McGill's flagship ~24-hour student hackathon.",
+   "desc": "One of Quebec's largest student hackathons, run by McGill students; open to student hackers.",
+   "fee": "FREE",
+   "url": "https://mchacks.ca",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications via mchacks.ca"
+    }
+   ]
+  },
+  {
+   "id": "hacknexus27",
+   "name": "HackNexus'27 — KPR Institute",
+   "org": "KPR Institute of Engineering and Technology",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Coimbatore",
+   "start": "2027-02-05",
+   "end": "2027-02-06",
+   "dateText": "5–6 Feb 2027",
+   "year": "2027",
+   "free": false,
+   "field": "software",
+   "what": "Compete as a team of 2–4 at a national-level student hackathon.",
+   "desc": "National hackathon at KPR Institute, Coimbatore, listed on Unstop. Team size 2–4.",
+   "fee": "₹599 per person",
+   "url": "https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823",
+   "deadlines": [
+    {
+     "t": "Register",
+     "d": "2027-01-27",
+     "txt": "Registration ~27 Jan 2027 — verify on Unstop"
+    }
+   ]
+  },
+  {
+   "id": "kairos27",
+   "name": "KAIROS 2027 — Sathyabama",
+   "org": "Sathyabama Institute of Science and Technology",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Chennai",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "dateText": "22–24 Jan 2027",
+   "year": "2027",
+   "free": true,
+   "field": "any",
+   "what": "Enter as a team of 3–6; Rounds 0 and 1 are free to register.",
+   "desc": "National student hackathon at Sathyabama Institute, Chennai, on Unstop.",
+   "fee": "FREE (Rounds 0 & 1)",
+   "url": "https://unstop.com/hackathons/kairos-2027-kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-1832179",
+   "deadlines": [
+    {
+     "t": "Register",
+     "d": "2026-12-28",
+     "txt": "Round 0 registration closes 28 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "hackonline27",
+   "name": "Hack On-Line 2027",
+   "org": "Hack On-Line",
+   "type": "hackathon",
+   "region": "global",
+   "flag": "🌐",
+   "country": "Global (online)",
+   "city": "Online",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "dateText": "27–28 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Join a free worldwide 24-hour online hackathon; open to students.",
+   "desc": "Free global 24-hour online hackathon. Open to students and others.",
+   "fee": "FREE",
+   "url": "https://www.hackon-line.co.in/",
+   "deadlines": [
+    {
+     "t": "Register",
+     "d": "2027-01-30",
+     "txt": "Registration closes 30 Jan 2027"
+    }
+   ]
+  },
+  {
+   "id": "nwhacks27",
+   "name": "nwHacks 2027 — UBC",
+   "org": "nwPlus (UBC)",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇨🇦",
+   "country": "Canada",
+   "city": "Vancouver, BC",
+   "start": null,
+   "end": null,
+   "dateText": "~mid-Jan 2027 (annual)",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply to Western Canada's largest 24-hour student hackathon.",
+   "desc": "UBC's flagship hackathon run by nwPlus (~665 hackers). 2026 was 17–18 Jan; 2027 application window ~Dec–Jan.",
+   "fee": "FREE",
+   "url": "https://www.nwhacks.io",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications ~Dec 2026–Jan 2027 (est.) via nwhacks.io"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "hackbrown27",
+   "name": "Hack@Brown 2027",
+   "org": "Brown University",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Providence, RI",
+   "start": null,
+   "end": null,
+   "dateText": "~early Feb 2027 (annual)",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply to Brown's beginner-friendly 48-hour college hackathon.",
+   "desc": "Brown University's annual student hackathon. 2026 ran 31 Jan–1 Feb; 2027 expected early Feb.",
+   "fee": "FREE",
+   "url": "https://hackatbrown.org",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications ~Jan 2027 (est.)"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "diamondhacks27",
+   "name": "DiamondHacks 2027 — UC San Diego",
+   "org": "ACM at UC San Diego",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Diego, CA",
+   "start": null,
+   "end": null,
+   "dateText": "~early Apr 2027 (annual)",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply to UC San Diego's 36-hour student hackathon (ACM).",
+   "desc": "ACM UCSD's annual hackathon at the CSE Building. 2026 was 4–5 Apr; 2027 expected early April.",
+   "fee": "FREE",
+   "url": "https://diamondhacks.acmucsd.com",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Applications ~early 2027 (est.)"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "hacklytics27",
+   "name": "Hacklytics 2027 — Georgia Tech",
+   "org": "Data Science @ Georgia Tech",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Atlanta, GA",
+   "start": null,
+   "end": null,
+   "dateText": "~Feb 2027 (annual)",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build a 36-hour data-science project at Georgia Tech's signature hackathon.",
+   "desc": "Data Science @ Georgia Tech's flagship 36-hour data-science hackathon (~$15K prizes). Recent editions ran in February.",
+   "fee": "FREE",
+   "url": "https://hacklytics.io",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "2027 dates ~Feb — confirm on hacklytics.io"
+    }
+   ],
+   "est": true
   }
  ]
 }
