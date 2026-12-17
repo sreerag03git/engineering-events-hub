@@ -2787,6 +2787,326 @@
      "txt": "Abstract submission open — ewtec.org/ewtec-2027"
     }
    ]
+  },
+  {
+   "id": "aaai27",
+   "name": "AAAI-27 — Conference on Artificial Intelligence",
+   "org": "AAAI",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇨🇦",
+   "country": "Canada",
+   "city": "Montréal",
+   "start": "2027-02-16",
+   "end": "2027-02-23",
+   "dateText": "16–23 Feb 2027",
+   "year": "2027",
+   "free": false,
+   "field": "software",
+   "what": "Present an accepted paper or join the student programmes at a top-tier AI conference.",
+   "desc": "AAAI Conference on Artificial Intelligence at the Palais des congrès, Montréal — ML, reasoning, NLP, vision, robotics. Student abstract & poster programmes.",
+   "fee": "Delegate; student rates",
+   "url": "https://aaai.org/conference/aaai/aaai-27/",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Main papers closed; student programmes — aaai.org"
+    }
+   ]
+  },
+  {
+   "id": "iclr27",
+   "name": "ICLR 2027 — Learning Representations",
+   "org": "ICLR",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "California (TBC)",
+   "start": "2027-04-26",
+   "end": "2027-04-30",
+   "dateText": "~26–30 Apr 2027 (venue TBC)",
+   "year": "2027",
+   "free": false,
+   "field": "software",
+   "what": "Submit / present deep-learning research at a premier ML conference.",
+   "desc": "International Conference on Learning Representations — deep learning, representation learning, generative models, theory. Venue in California (to confirm).",
+   "fee": "Delegate; student rates",
+   "url": "https://iclr.cc",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstracts ~Sep 2026 for '27; confirm venue — iclr.cc"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "icml27",
+   "name": "ICML 2027 — Int'l Conference on Machine Learning",
+   "org": "IMLS",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇧🇷",
+   "country": "Brazil",
+   "city": "Rio de Janeiro",
+   "start": "2027-08-02",
+   "end": "2027-08-04",
+   "dateText": "~2–4 Aug 2027 (week 31 Jul–6 Aug)",
+   "year": "2027",
+   "free": false,
+   "field": "software",
+   "what": "Submit / present machine-learning research at one of the top ML venues.",
+   "desc": "International Conference on Machine Learning at Riocentro, Rio de Janeiro — the main ML research venue alongside NeurIPS & ICLR.",
+   "fee": "Delegate; student rates",
+   "url": "https://icml.cc",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstracts ~Jan 2027 — icml.cc"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "kdd27",
+   "name": "ACM KDD 2027 — Knowledge Discovery & Data Mining",
+   "org": "ACM SIGKDD",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Jose, CA",
+   "start": "2027-08-01",
+   "end": "2027-08-05",
+   "dateText": "1–5 Aug 2027",
+   "year": "2027",
+   "free": false,
+   "field": "software",
+   "what": "Present data-mining / applied-ML research or enter the KDD Cup challenge.",
+   "desc": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining, San Jose — data mining, large-scale ML, applied data science; research & applied-data-science tracks + KDD Cup.",
+   "fee": "Delegate; student rates",
+   "url": "https://www.kdd.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstract deadlines ~Feb 2027 — kdd.org"
+    }
+   ]
+  },
+  {
+   "id": "vexworlds27",
+   "name": "VEX Robotics World Championship 2027",
+   "org": "VEX / RECF",
+   "type": "competition",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Las Vegas, NV (TBC)",
+   "start": "2027-04-23",
+   "end": "2027-04-30",
+   "dateText": "~23–30 Apr 2027 (venue TBC)",
+   "year": "2027",
+   "free": false,
+   "field": "robotics",
+   "what": "Qualify a school/university team and compete at the world's largest robotics competition.",
+   "desc": "VEX Robotics World Championship — the global finals of VEX V5RC / VEX U. Qualify through season events on events.vex.com. Newer sources list Las Vegas; some list St. Louis — confirm.",
+   "fee": "Team registration + travel",
+   "url": "https://www.roboticseducation.org/vex-worlds/",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Qualify via season events — events.vex.com"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "hacktech27",
+   "name": "Hacktech 2027 — Caltech",
+   "org": "Caltech",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Pasadena, CA",
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "dateText": "26–28 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Apply and build in 36 hours as a team of up to 4 at Caltech's hackathon.",
+   "desc": "Caltech's annual in-person student hackathon. Open to student hackers; applications due 9 Jan 2027.",
+   "fee": "FREE",
+   "url": "https://hack.caltech.edu",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "d": "2027-01-09",
+     "txt": "Applications due 9 Jan 2027, 11:59pm PT"
+    }
+   ]
+  },
+  {
+   "id": "rebelhacks27",
+   "name": "RebelHacks 2027 — UNLV",
+   "org": "University of Nevada, Las Vegas",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Las Vegas, NV",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "dateText": "20–21 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build in 24 hours as a team of up to 5; $5,000+ in prizes. Registration open.",
+   "desc": "UNLV's free 24-hour student hackathon — food, overnight space on campus, beginner-friendly.",
+   "fee": "FREE",
+   "url": "https://www.rebelhacks.io",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Registration open — rebelhacks.io"
+    }
+   ]
+  },
+  {
+   "id": "datahacks27",
+   "name": "DataHacks 2027 — UC San Diego",
+   "org": "Data Science Student Society (DS3), UCSD",
+   "type": "hackathon",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Diego, CA",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "dateText": "16–17 Jan 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Compete in a student data-science hackathon; applications close 21 Dec 2026.",
+   "desc": "UC San Diego's data-science hackathon run by DS3 — beginner & advanced tracks, datasets & prizes.",
+   "fee": "FREE",
+   "url": "https://datahacks.ds3ucsd.com",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "d": "2026-12-21",
+     "txt": "Applications close 21 Dec 2026, 11:59pm PT"
+    }
+   ]
+  },
+  {
+   "id": "hacksprint27",
+   "name": "HackSprint 3.0 2027 — Coimbatore",
+   "org": "HackSprint",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Coimbatore",
+   "start": "2027-02-05",
+   "end": "2027-02-06",
+   "dateText": "5–6 Feb 2027",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build in a free 36-hour student hackathon; registration closes 28 Dec 2026.",
+   "desc": "Free 36-hour student hackathon in Coimbatore, India. Open to student hackers.",
+   "fee": "FREE",
+   "url": "https://www.hacksprint.tech",
+   "deadlines": [
+    {
+     "t": "Register",
+     "d": "2026-12-28",
+     "txt": "Registration closes 28 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "hacksaigon27",
+   "name": "HackSaigon — Innovation Sprint 2027",
+   "org": "HackSaigon",
+   "type": "hackathon",
+   "region": "global",
+   "flag": "🌐",
+   "country": "Global (online)",
+   "city": "Online",
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "dateText": "19–21 Feb 2027 (online)",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Join a free, fully-online 3-day hackathon — students 15–22, any major.",
+   "desc": "Fully-online global student hackathon (HackSaigon) — any major, ages 15–22. Registration ~15 Dec–5 Feb via Luma/Devpost.",
+   "fee": "FREE",
+   "url": "https://hacksaigon.org",
+   "deadlines": [
+    {
+     "t": "Register",
+     "d": "2027-02-05",
+     "txt": "Registration ~15 Dec 2026–5 Feb 2027"
+    }
+   ]
+  },
+  {
+   "id": "fsczech27",
+   "name": "Formula Student Czech Republic 2027",
+   "org": "Formula Student Czech Republic",
+   "type": "competition",
+   "region": "europe",
+   "flag": "🇨🇿",
+   "country": "Czech Republic",
+   "city": "Autodrom Most",
+   "start": "2027-08-17",
+   "end": "2027-08-22",
+   "dateText": "17–22 Aug 2027",
+   "year": "2027",
+   "free": false,
+   "field": "mechanical",
+   "what": "Design, build & race a formula car as a university team at Autodrom Most.",
+   "desc": "Formula Student Czech Republic — the design-build-race student motorsport series (combustion & EV + driverless). Static & dynamic events.",
+   "fee": "Team registration + travel",
+   "url": "https://fsczech.cz",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Team registration & 2027 rules — fsczech.cz"
+    }
+   ]
+  },
+  {
+   "id": "fsuk27",
+   "name": "Formula Student UK 2027 — Silverstone",
+   "org": "IMechE",
+   "type": "competition",
+   "region": "europe",
+   "flag": "🇬🇧",
+   "country": "UK",
+   "city": "Silverstone",
+   "start": null,
+   "end": null,
+   "dateText": "~Jul 2027 · Silverstone (annual)",
+   "year": "2027",
+   "free": false,
+   "field": "mechanical",
+   "what": "Compete in the UK's flagship Formula Student at Silverstone (design, build, race).",
+   "desc": "IMechE's Formula Student — one of the world's largest student motorsport competitions at Silverstone. Classes for combustion, EV, AI/driverless & concept.",
+   "fee": "Team registration",
+   "url": "https://www.imeche.org/events/formula-student",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "2027 dates & team sign-up — imeche.org/events/formula-student"
+    }
+   ],
+   "est": true
   }
  ]
 }
