@@ -2206,6 +2206,402 @@
      "txt": "Project submission deadline 14 Feb 2027"
     }
    ]
+  },
+  {
+   "id": "isscc27",
+   "name": "IEEE ISSCC 2027 — Solid-State Circuits",
+   "org": "IEEE SSCS",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Francisco, CA",
+   "start": "2027-02-14",
+   "end": "2027-02-18",
+   "dateText": "14–18 Feb 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present / attend the world's top IC conference; strong student programmes & forums.",
+   "desc": "International Solid-State Circuits Conference — the premier chip/IC design venue (processors, data converters, RF, power, bio). Student Research Preview & travel grants.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.isscc.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Papers for '27 closed; attend + Student Research Preview"
+    }
+   ]
+  },
+  {
+   "id": "vlsisym27",
+   "name": "Symposium on VLSI Technology & Circuits 2027",
+   "org": "IEEE / JSAP",
+   "type": "conference",
+   "region": "asia",
+   "flag": "🇯🇵",
+   "country": "Japan",
+   "city": "Kyoto",
+   "start": "2027-06-20",
+   "end": "2027-06-24",
+   "dateText": "20–24 Jun 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present VLSI technology & circuits research — open to all, incl. students.",
+   "desc": "The flagship symposium pairing VLSI Technology and Circuits at the Rihga Royal Hotel, Kyoto — devices, process, SoC, memory, AI hardware.",
+   "fee": "Delegate; student rates",
+   "url": "https://www.vlsisymposium.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "CFP ~late 2026 / early 2027 — vlsisymposium.org"
+    }
+   ]
+  },
+  {
+   "id": "dac27",
+   "name": "DAC 2027 — Design Automation Conference",
+   "org": "ACM / IEEE",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Jose, CA",
+   "start": "2027-07-11",
+   "end": "2027-07-14",
+   "dateText": "11–14 Jul 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit a paper / enter contests at the premier EDA & chip-design conference; big student programme.",
+   "desc": "The Design Automation Conference — EDA, chip & SoC design, hardware security, ML for design. PhD Forum, Young Fellows, and design contests.",
+   "fee": "Delegate; student rates",
+   "url": "https://www.dac.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Abstracts ~Nov 2026 for '27 — dac.com"
+    }
+   ]
+  },
+  {
+   "id": "iedm27",
+   "name": "IEEE IEDM 2027 — Int'l Electron Devices Meeting",
+   "org": "IEEE EDS",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Francisco, CA",
+   "start": "2027-12-04",
+   "end": "2027-12-08",
+   "dateText": "~4–8 Dec 2027 (verify)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present semiconductor-device research — the top venue for transistors, memory & process.",
+   "desc": "International Electron Devices Meeting — the world's main forum for electron-device R&D (CMOS scaling, memory, power, photonics, bio). Days from secondary sources; verify.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.ieee-iedm.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Dates ~Dec 2027 (est.) — confirm on ieee-iedm.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "vlsid27",
+   "name": "VLSID 2027 — Int'l Conference on VLSI Design & Embedded Systems",
+   "org": "VLSI Society of India",
+   "type": "conference",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Bengaluru",
+   "start": "2027-01-02",
+   "end": "2027-01-06",
+   "dateText": "2–6 Jan 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Attend / present at India's flagship VLSI & embedded conference; student fellowships available.",
+   "desc": "40th VLSI Design + 26th Embedded Systems conference at Sheraton Grand Whitefield, Bengaluru — tutorials (2–3 Jan) + main conf (4–6 Jan). Student fellowships (free registration).",
+   "fee": "Delegate; student fellowships",
+   "url": "https://vlsid.org",
+   "deadlines": [
+    {
+     "t": "Apply",
+     "txt": "Student fellowship / registration — vlsid.org"
+    }
+   ]
+  },
+  {
+   "id": "conecct27",
+   "name": "IEEE CONECCT 2027 — Electronics, Computing & Communication",
+   "org": "IEEE Bangalore Section",
+   "type": "conference",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Bengaluru",
+   "start": null,
+   "end": null,
+   "dateText": "~2027 · Bengaluru (dates vary — verify)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit a paper to IEEE's Bangalore flagship — electronics, communication, computing, signals.",
+   "desc": "13th IEEE International Conference on Electronics, Computing and Communication Technologies — 18 tracks across electronics/comms/computing. IEEE Xplore proceedings; listings disagree on dates.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://ieee-conecct.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Dates & CFP vary by listing — confirm on ieee-conecct.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "svc27",
+   "name": "SVC 2027 — Signal Processing, VLSI Design & Communication Systems",
+   "org": "SVC",
+   "type": "conference",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Chennai",
+   "start": "2027-07-30",
+   "end": "2027-07-31",
+   "dateText": "30–31 Jul 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present signal-processing, VLSI or communications research in India.",
+   "desc": "8th International Conference on Signal Processing, VLSI Design & Communication Systems, Chennai — an accessible venue for Indian electronics/ECE students to present.",
+   "fee": "Delegate; student rates",
+   "url": "https://svc2027.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "CFP — svc2027.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "ecce27",
+   "name": "IEEE ECCE 2027 — Energy Conversion Congress & Expo",
+   "org": "IEEE PELS / IAS",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Providence, RI",
+   "start": "2027-09-12",
+   "end": "2027-09-16",
+   "dateText": "12–16 Sep 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present power-electronics & energy-conversion research — CFP open.",
+   "desc": "19th Energy Conversion Congress & Exposition — converters, motor drives, wide-bandgap devices, EV & grid power electronics. Strong student programme.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.ieee-ecce.org/2027/",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Call for papers open — ieee-ecce.org/2027"
+    }
+   ]
+  },
+  {
+   "id": "iecon27",
+   "name": "IEEE IECON 2027 — Industrial Electronics Society",
+   "org": "IEEE IES",
+   "type": "conference",
+   "region": "asia",
+   "flag": "🇨🇳",
+   "country": "China",
+   "city": "Shanghai",
+   "start": "2027-10-14",
+   "end": "2027-10-17",
+   "dateText": "14–17 Oct 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit a paper on industrial & power electronics, control, robotics, drives — CFP open.",
+   "desc": "53rd Annual Conference of the IEEE Industrial Electronics Society, Shanghai — power electronics, motion control, factory automation, mechatronics, signal & info processing.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.iecon2027.org",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2027-04-30",
+     "txt": "Regular paper deadline 30 Apr 2027"
+    }
+   ]
+  },
+  {
+   "id": "ims27",
+   "name": "IEEE IMS 2027 — Int'l Microwave Symposium",
+   "org": "IEEE MTT-S",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "San Antonio, TX",
+   "start": "2027-05-23",
+   "end": "2027-05-28",
+   "dateText": "23–28 May 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit a paper or enter the student design competitions at the top RF/microwave event. CFP open.",
+   "desc": "International Microwave Symposium (Microwave Week: IMS + RFIC + ARFTG) — RF, microwave, mmWave & terahertz. Famous MTT-S student design competitions & paper awards.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://ims-ieee.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Call for papers open — ims-ieee.org"
+    }
+   ]
+  },
+  {
+   "id": "icc27",
+   "name": "IEEE ICC 2027 — Int'l Conference on Communications",
+   "org": "IEEE ComSoc",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Washington, DC",
+   "start": "2027-05-30",
+   "end": "2027-06-03",
+   "dateText": "30 May–3 Jun 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present an accepted paper / enter workshops at IEEE's flagship communications conference.",
+   "desc": "IEEE International Conference on Communications — wireless, 6G, optical, networks, security. Main papers closed (Oct 2026); workshops, posters & student activities remain.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://icc2027.ieee-icc.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Main CFP closed; workshops/posters — see the ICC 2027 site"
+    }
+   ]
+  },
+  {
+   "id": "icassp27",
+   "name": "IEEE ICASSP 2027 — Acoustics, Speech & Signal Processing",
+   "org": "IEEE Signal Processing Society",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇨🇦",
+   "country": "Canada",
+   "city": "Toronto, ON",
+   "start": "2027-05-16",
+   "end": "2027-05-21",
+   "dateText": "16–21 May 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present an accepted paper or enter the Signal Processing Grand Challenges.",
+   "desc": "The world's largest signal-processing conference — audio, speech, image, ML, communications. Main papers closed (Sep 2026); Grand Challenges & student programmes remain.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://2027.ieeeicassp.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Main CFP closed; Grand Challenges — 2027.ieeeicassp.org"
+    }
+   ]
+  },
+  {
+   "id": "wcnc27",
+   "name": "IEEE WCNC 2027 — Wireless Communications & Networking",
+   "org": "IEEE ComSoc",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇵🇦",
+   "country": "Panama",
+   "city": "Panama City",
+   "start": "2027-04-05",
+   "end": "2027-04-08",
+   "dateText": "5–8 Apr 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present wireless-networking research — open to all, incl. students.",
+   "desc": "IEEE Wireless Communications and Networking Conference — PHY, MAC, networking, 5G/6G, IoT. Technical papers + workshops.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://wcnc2027.ieee-wcnc.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "CFP / workshop deadlines — wcnc2027.ieee-wcnc.org"
+    }
+   ]
+  },
+  {
+   "id": "janestreetasic27",
+   "name": "Jane Street Protocol-Emulator ASIC Competition",
+   "org": "Jane Street + Tiny Tapeout",
+   "type": "competition",
+   "region": "global",
+   "flag": "🌐",
+   "country": "Global (online)",
+   "city": "Online → fabricated chip",
+   "start": "2027-01-18",
+   "end": "2027-01-18",
+   "dateText": "Submit by 18 Jan 2027 (online)",
+   "year": "2027",
+   "free": true,
+   "field": "electrical",
+   "what": "Design an open-source protocol-emulator ASIC; winning designs get fabricated on a Tiny Tapeout shuttle.",
+   "desc": "Open chip-design contest — design a general-purpose protocol-emulator ASIC (max 8×4 tiles). Best designs fabricated on the ~March 2027 Tiny Tapeout shuttle. Beginner-friendly open silicon.",
+   "fee": "FREE",
+   "url": "https://tinytapeout.com/competitions/jane-street-tt-protocol-emulator/",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2027-01-18",
+     "txt": "Submission due 18 Jan 2027 (AoE)"
+    }
+   ]
+  },
+  {
+   "id": "tinytapeout",
+   "name": "Tiny Tapeout — Design Your Own Chip (shuttles)",
+   "org": "Tiny Tapeout",
+   "type": "competition",
+   "region": "global",
+   "flag": "🌐",
+   "country": "Global (online)",
+   "city": "Online",
+   "start": null,
+   "end": null,
+   "dateText": "Rolling shuttles & competitions",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "rolling": true,
+   "what": "Design a tiny ASIC/digital block and get real silicon fabricated on a low-cost shared shuttle.",
+   "desc": "The easiest on-ramp to real chip design — submit a small Verilog/other design and have it manufactured on a shared shuttle (~$ low-cost). Runs recurring shuttles and competitions; great for students.",
+   "fee": "Low-cost tile fee (some contests free)",
+   "url": "https://tinytapeout.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "New shuttles & competitions announced regularly — tinytapeout.com"
+    }
+   ]
   }
  ]
 }
