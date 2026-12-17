@@ -2602,6 +2602,191 @@
      "txt": "New shuttles & competitions announced regularly — tinytapeout.com"
     }
    ]
+  },
+  {
+   "id": "date27",
+   "name": "DATE 2027 — Design, Automation & Test in Europe",
+   "org": "DATE / EDAA",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇩🇪",
+   "country": "Germany",
+   "city": "Dresden",
+   "start": "2027-03-22",
+   "end": "2027-03-24",
+   "dateText": "22–24 Mar 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present EDA, embedded & chip-design research at Europe's top design-automation conference.",
+   "desc": "Design, Automation & Test in Europe — electronic design automation, embedded systems, HW/SW co-design, test & reliability. PhD forum & university booth.",
+   "fee": "Delegate; student rates",
+   "url": "https://www.date-conference.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Papers for '27 closed (Sep 2026); attend / PhD forum — date-conference.com"
+    }
+   ]
+  },
+  {
+   "id": "aspdac27",
+   "name": "ASP-DAC 2027 — Asia & South Pacific Design Automation",
+   "org": "IEEE CEDA / ACM",
+   "type": "conference",
+   "region": "asia",
+   "flag": "🇯🇵",
+   "country": "Japan",
+   "city": "Tokyo",
+   "start": "2027-01-25",
+   "end": "2027-01-28",
+   "dateText": "25–28 Jan 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present chip / EDA research at Asia's premier design-automation conference; student programmes.",
+   "desc": "32nd Asia and South Pacific Design Automation Conference at Hitotsubashi Hall, Tokyo — EDA, VLSI/SoC design, embedded, ML for design. University & PhD activities.",
+   "fee": "Delegate; student rates",
+   "url": "https://www.aspdac.com/aspdac2027",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Papers for '27 closed; attend — aspdac.com/aspdac2027"
+    }
+   ]
+  },
+  {
+   "id": "sensors27",
+   "name": "IEEE SENSORS 2027",
+   "org": "IEEE Sensors Council",
+   "type": "conference",
+   "region": "asia",
+   "flag": "🇦🇺",
+   "country": "Australia",
+   "city": "Sydney",
+   "start": "2027-10-24",
+   "end": "2027-10-27",
+   "dateText": "24–27 Oct 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present sensors & sensing-systems research — CFP open; strong student programme.",
+   "desc": "IEEE SENSORS at the ICC Sydney — sensor devices, MEMS, bio/chemical, IoT sensing, signal processing. Student paper competition & travel grants.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://ieee-sensorsconference.org/2027",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2027-06-18",
+     "txt": "Paper deadline ~18 Jun 2027 — confirm on the site"
+    }
+   ]
+  },
+  {
+   "id": "itec27",
+   "name": "IEEE ITEC 2027 — Transportation Electrification",
+   "org": "IEEE PELS",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Novi, MI",
+   "start": "2027-06-16",
+   "end": "2027-06-18",
+   "dateText": "~16–18 Jun 2027 (verify)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present EV & transportation-electrification research — power electronics, motors, charging, batteries.",
+   "desc": "IEEE Transportation Electrification Conference & Expo — EV/HEV powertrains, chargers, wide-bandgap devices, grid integration. (A separate ITEC Asia-Pacific runs in Bangkok, Dec 2027.)",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://itec-conf.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Dates ~Jun 2027 (est.) — confirm on itec-conf.com"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "pvsc27",
+   "name": "IEEE PVSC 2027 — Photovoltaic Specialists Conference",
+   "org": "IEEE EDS / PELS",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "Pasadena, CA",
+   "start": null,
+   "end": null,
+   "dateText": "~Jun 2027 · Pasadena (verify)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present solar-cell / PV-systems research at the top photovoltaics conference.",
+   "desc": "55th IEEE Photovoltaic Specialists Conference — solar cells & modules, PV systems, reliability, power electronics for PV. Host city Pasadena; exact dates to confirm.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.ieee-pvsc.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Dates ~Jun 2027 (est.) — confirm on ieee-pvsc.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "norshipping27",
+   "name": "Nor-Shipping 2027 — Oslo",
+   "org": "Nor-Shipping",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇳🇴",
+   "country": "Norway",
+   "city": "Lillestrøm / Oslo",
+   "start": "2027-06-07",
+   "end": "2027-06-11",
+   "dateText": "7–11 Jun 2027",
+   "year": "2027",
+   "free": true,
+   "field": "marine",
+   "what": "Attend the leading maritime event week — Ocean Leadership & Blue Economy conferences, Young @ Nor-Shipping, careers.",
+   "desc": "Nor-Shipping at NOVA Spektrum, Lillestrøm (opening at Oslo City Hall) — shipping, green tech, ocean & offshore. Conference programme + a strong Young Professionals / student track.",
+   "fee": "Visitor registration (often free)",
+   "url": "https://nor-shipping.com",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Visitor / Young @ Nor-Shipping registration — nor-shipping.com"
+    }
+   ]
+  },
+  {
+   "id": "ewtec27",
+   "name": "EWTEC 2027 — European Wave & Tidal Energy Conference",
+   "org": "EWTEC / NTUA",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇬🇷",
+   "country": "Greece",
+   "city": "Athens",
+   "start": "2027-09-05",
+   "end": "2027-09-09",
+   "dateText": "5–9 Sep 2027",
+   "year": "2027",
+   "free": false,
+   "field": "marine",
+   "what": "Submit an abstract / present marine-renewables research — wave, tidal & offshore ocean energy. CFP open.",
+   "desc": "17th European Wave and Tidal Energy Conference at NTUA's Patission Complex, Athens — wave/tidal device design, hydrodynamics, moorings, arrays, offshore renewables. Abstract submission open.",
+   "fee": "Delegate; student rates",
+   "url": "https://ewtec.org/ewtec-2027/",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "txt": "Abstract submission open — ewtec.org/ewtec-2027"
+    }
+   ]
   }
  ]
 }
