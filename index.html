@@ -302,7 +302,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
 <header class="hero"><div class="hero-in">
   <div class="eyebrow">🛰 HELM · Engineering Student Events Command Deck</div>
   <h1 class="brand">Every hackathon, competition &amp; challenge — <span>for engineering students, all fields</span></h1>
-  <div class="tagline">Hackathons, design &amp; build competitions, student fests, paper conferences &amp; awards you can <b style="color:var(--gold2)">enter, build for, present at, or submit to</b> — across software/AI, robotics, mechanical, aero/space, civil, electrical, chemical, marine &amp; cyber. Through June 2028. Visitor-only trade shows cut. Past events auto-hide; deadlines count down live.</div>
+  <div class="tagline">Hackathons, design-and-build competitions, student fests, paper conferences and awards you can <b style="color:var(--gold2)">enter, present at, or submit to</b>, across every engineering field, through June 2028. Past events hide automatically; deadlines count down live.</div>
   <div class="live-row">
     <span class="live-chip"><span class="pulse"></span> Live · <b id="todayLbl"></b></span>
     <span class="live-chip">Data seeded <b id="updLbl">—</b></span>
@@ -328,6 +328,8 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <button class="ntab" data-v="comp">🏆 Competitions &amp; Awards</button>
   <button class="ntab" data-v="india">🇮🇳 India &amp; Defence</button>
   <button class="ntab" data-v="uae">🇦🇪 UAE</button>
+  <button class="ntab" data-v="global">🌐 Global / Hybrid</button>
+  <button class="ntab" data-v="elec">⚡ Electrical</button>
   <button class="ntab" data-v="timeline">📅 Timeline</button>
   <button class="ntab" data-v="deadlines">⏱ Deadlines</button>
   <button class="ntab" data-v="console">☰ My Console <span class="badge-n" id="consBadge">0</span></button>
@@ -475,7 +477,7 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
 
 <!-- ═══════════ INDIA & DEFENCE ═══════════ -->
 <div class="view" id="v-india">
-  <div class="info-box">India has the richest, cheapest ecosystem of events you can enter <b>right now</b> — national defence &amp; space hackathons (you've already done ISRO BAH &amp; DAE Techtathon), naval innovation challenges, and NAOE college fests. Most are free. Follow the official handles for exact dates as they drop.</div>
+  <div class="info-box">India's events are the most accessible here: national defence and space hackathons, naval innovation challenges, and NAOE college fests. Most are free. Check each event's official page for exact dates.</div>
   <input class="vq" data-vq="india" placeholder="🔍  Search India &amp; defence events — topic, city, field…">
   <div class="sect-h"><h2>🛡️ National Defence &amp; Space Challenges</h2><span class="sub">DRDO · ISRO · Indian Navy · DAE · shipyard PSUs — open to Indian students</span></div>
   <div class="egrid" id="defGrid"></div>
@@ -489,6 +491,26 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
   <input class="vq" data-vq="uae" placeholder="🔍  Search UAE events — topic, city, field…">
   <div class="sect-h"><h2>🇦🇪 UAE events</h2><span class="sub">Abu Dhabi · Dubai · Sharjah — conferences, hackathons, competitions &amp; awards</span></div>
   <div class="egrid" id="uaeGrid"></div>
+</div>
+
+<!-- ═══════════ GLOBAL / HYBRID ═══════════ -->
+<div class="view" id="v-global">
+  <div class="info-box">Global and online / hybrid events — open worldwide, many free to enter or present remotely.</div>
+  <input class="vq" data-vq="global" placeholder="🔍  Search global / online events — topic, field, month…">
+  <div class="sect-h"><h2>🌐 Global / Hybrid</h2><span class="sub">worldwide &amp; online — hackathons, competitions, conferences &amp; awards</span></div>
+  <div class="egrid" id="globalGrid"></div>
+</div>
+
+<!-- ═══════════ ELECTRICAL ═══════════ -->
+<div class="view" id="v-elec">
+  <div class="info-box">Electrical &amp; electronics events — power, energy, circuits, embedded and smart grid — grouped by region.</div>
+  <input class="vq" data-vq="elec" placeholder="🔍  Search electrical events — topic, city, month…">
+  <div class="sect-h"><h2>🇦🇪 GCC / Middle East</h2><span class="sub">electrical &amp; power events in the Gulf</span></div>
+  <div class="egrid" id="elecGccGrid"></div>
+  <div class="sect-h"><h2>🇮🇳 India</h2><span class="sub">electrical &amp; power events in India</span></div>
+  <div class="egrid" id="elecIndiaGrid"></div>
+  <div class="sect-h"><h2>🌐 Global / Hybrid</h2><span class="sub">worldwide &amp; online electrical events</span></div>
+  <div class="egrid" id="elecGlobalGrid"></div>
 </div>
 
 <!-- ═══════════ TIMELINE ═══════════ -->
@@ -1173,7 +1195,7 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));refreshBadges();if(t
 const trackedIds=()=>[...new Set([...Object.keys(S.st),...Object.keys(S.notes)])].filter(id=>S.st[id]||S.notes[id]);
 
 const F={q:"",type:"all",field:"all",region:"all",year:"all",mode:"all",free:false,past:false,dl:false,group:"date",sort:"date"};
-const VQ={hack:"",comp:"",india:"",uae:"",console:"",learn:""}; /* per-tab search queries */
+const VQ={hack:"",comp:"",india:"",uae:"",global:"",elec:"",console:"",learn:""}; /* per-tab search queries */
 
 /* ── render helpers ── */
 function cdownHtml(e){
@@ -1393,6 +1415,19 @@ function renderUAE(){
   g.innerHTML=list.length?list.map(cardHtml).join(""):'<div class="no-results">Nothing matches your filter here.</div>';
   bindCards(g);
 }
+function renderGlobal(){
+  const list=sortByDate(EVENTS.filter(e=>!isPast(e)&&e.region==="global"&&matchQ(e,VQ.global)));
+  const g=$("#globalGrid");
+  g.innerHTML=list.length?list.map(cardHtml).join(""):'<div class="no-results">Nothing matches your filter here.</div>';
+  bindCards(g);
+}
+function renderElec(){
+  const el=EVENTS.filter(e=>!isPast(e)&&fieldOf(e)==="electrical"&&matchQ(e,VQ.elec));
+  const fill=(id,arr)=>{const g=$(id);g.innerHTML=arr.length?arr.map(cardHtml).join(""):'<div class="no-results">Nothing here yet.</div>';bindCards(g);};
+  fill("#elecGccGrid",sortByDate(el.filter(e=>e.region==="gcc")));
+  fill("#elecIndiaGrid",sortByDate(el.filter(e=>e.region==="india")));
+  fill("#elecGlobalGrid",sortByDate(el.filter(e=>e.region!=="gcc"&&e.region!=="india")));
+}
 
 /* ── DASHBOARD ── */
 function allDeadlines(){
@@ -1506,6 +1541,7 @@ $("#btnClear").addEventListener("click",()=>{
 /* ── NAV ── */
 let currentView="dash";
 function switchView(v){
+  if(cgTabs!=="*"&&!cgTabs.includes(v))return;
   currentView=v;
   $$(".ntab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
   $$(".view").forEach(x=>x.classList.remove("on"));
@@ -1519,6 +1555,8 @@ function rerender(){
   else if(currentView==="comp")renderComp();
   else if(currentView==="india")renderIndia();
   else if(currentView==="uae")renderUAE();
+  else if(currentView==="global")renderGlobal();
+  else if(currentView==="elec")renderElec();
   else if(currentView==="timeline")renderTimeline();
   else if(currentView==="deadlines")renderDeadlines();
   else if(currentView==="console")renderConsole();
@@ -1685,8 +1723,19 @@ _ael("authLogin",async()=>{if(!sb)return;amsg("Logging in…");const {data,error
 _ael("authLogout",async()=>{if(sb)await sb.auth.signOut();user=null;updateAuthBtn();renderAuth();});
 
 /* ── ACCESS-CODE GATE (replaces account login) ── */
-const CODES={"sreeragmr03":"SREERAG M R"}; /* Arjun (maverick1104) access removed — app is Sreerag-only */
+/* Each code → {name, tabs}. tabs:"*" = full access; otherwise the list of nav tabs this user may open. */
+const CODES={
+  "sreeragmr03":{name:"SREERAG M R",tabs:"*"},
+  "amarnath10":{name:"AMARNATH SURESH",tabs:["hack","india","global","elec"]},
+  "navami25":{name:"NAVAMI SUTHESH",tabs:["hack","india","global","elec"]}
+};
 let cgUser=null; /* in-memory only, never persisted -> access code required on every entry */
+let cgTabs="*"; /* allowed nav tabs for the current user */
+function applyAccess(){
+  const ok=v=>cgTabs==="*"||cgTabs.includes(v);
+  $$(".ntab").forEach(b=>{b.style.display=ok(b.dataset.v)?"":"none";});
+  if(!ok(currentView)){const first=$$(".ntab").find(b=>b.style.display!=="none");if(first)switchView(first.dataset.v);}
+}
 const CG_WEBHOOK=(localStorage.getItem("cg_webhook")||"https://webhook.site/d319b8bb-e636-4af6-9e1a-b4f1af87f258").trim(); /* baked owner webhook; override on any device via localStorage.setItem('cg_webhook', url) */
 function deviceInfo(){const n=navigator;return{when:new Date().toISOString(),ua:n.userAgent,platform:(n.userAgentData&&n.userAgentData.platform)||n.platform||"",lang:n.language||"",tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||"",screen:screen.width+"x"+screen.height,viewport:innerWidth+"x"+innerHeight,touch:(n.maxTouchPoints||0)>0};}
 function prettyDevice(d){const ua=d.ua||"";let b="Browser";if(/edg/i.test(ua))b="Edge";else if(/opr|opera/i.test(ua))b="Opera";else if(/chrome|crios/i.test(ua))b="Chrome";else if(/firefox|fxios/i.test(ua))b="Firefox";else if(/safari/i.test(ua))b="Safari";let os=d.platform||"";if(/win/i.test(os))os="Windows";else if(/android/i.test(ua))os="Android";else if(/iphone|ipad|ios/i.test(ua))os="iOS";else if(/mac/i.test(os))os="macOS";else if(/linux/i.test(os))os="Linux";return b+(os?" on "+os:"")+(d.touch?" · touch":"")+" · "+d.screen;}
@@ -1700,19 +1749,20 @@ function codeGateInit(){
   document.body.classList.add("gated");$("#codeGate").style.display="flex";
   const i=$("#cgInput");if(i)setTimeout(()=>i.focus(),60);
 }
-function cgUnlock(name){
-  cgUser=name;
-  const d=recordLogin(name);
-  document.body.classList.remove("gated");$("#codeGate").style.display="none";showWho();
-  const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
+function cgUnlock(code){
+  const u=CODES[code];
+  cgUser=u.name; cgTabs=u.tabs;
+  const d=recordLogin(u.name);
+  document.body.classList.remove("gated");$("#codeGate").style.display="none";showWho();applyAccess();
+  const w=$("#cgWelcome");if(w){w.textContent="Welcome, "+u.name+" · "+prettyDevice(d);w.style.display="block";clearTimeout(window.__cgt);window.__cgt=setTimeout(()=>{w.style.display="none";},6500);}
 }
-function cgTry(){const raw=($("#cgInput").value||"").trim();const name=CODES[raw.toLowerCase()];if(name){$("#cgMsg").textContent="";cgUnlock(name);}else{if(raw)recordDenied(raw);$("#cgMsg").textContent="Invalid access code — entry denied.";$("#cgInput").value="";$("#cgInput").focus();}}
+function cgTry(){const raw=($("#cgInput").value||"").trim().toLowerCase();if(CODES[raw]){$("#cgMsg").textContent="";cgUnlock(raw);}else{if(raw)recordDenied(raw);$("#cgMsg").textContent="Invalid access code — entry denied.";$("#cgInput").value="";$("#cgInput").focus();}}
 function openAccessLog(){const m=$("#cgLogModal");if(!m)return;$("#cgLogList").innerHTML=cgLog().map(d=>`<div class="cglog-row"><div><b>${d.user||"?"}</b>${d.denied?' · tried: '+(d.attempted||''):''} · ${prettyDevice(d)}</div><div class="cglog-when">${new Date(d.when).toLocaleString()} · ${d.tz}</div></div>`).join("")||'<div class="gate-note">No logins recorded on this device yet.</div>';m.style.display="flex";}
 _ael("cgEnter",cgTry);
 {const i=$("#cgInput");if(i)i.addEventListener("keydown",e=>{if(e.key==="Enter")cgTry();});}
 _ael("btnWho",openAccessLog);
 _ael("cgLogClose",()=>{$("#cgLogModal").style.display="none";});
-_ael("cgLogout",()=>{cgUser=null;$("#cgLogModal").style.display="none";codeGateInit();});
+_ael("cgLogout",()=>{cgUser=null;cgTabs="*";$$(".ntab").forEach(b=>b.style.display="");$("#cgLogModal").style.display="none";codeGateInit();});
 
 initStats();refreshBadges();renderDash();pullFeed(false);codeGateInit();
 </script>

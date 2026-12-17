@@ -2019,6 +2019,193 @@
     }
    ],
    "est": true
+  },
+  {
+   "id": "isgtme27",
+   "name": "IEEE PES ISGT Middle East 2027 — Dubai",
+   "org": "IEEE Power & Energy Society",
+   "type": "conference",
+   "region": "gcc",
+   "flag": "🇦🇪",
+   "country": "UAE",
+   "city": "Dubai",
+   "start": "2027-11-21",
+   "end": "2027-11-24",
+   "dateText": "~21–24 Nov 2027 (est.)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present a paper on smart-grid & power systems — open to all, incl. students.",
+   "desc": "IEEE PES Innovative Smart Grid Technologies — Middle East. Grid modernisation, renewables integration, power electronics. 2025 ran in Dubai; 2027 edition expected Nov — verify.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.google.com/search?q=IEEE+PES+ISGT+Middle+East+2027+Dubai",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "~Nov 2027 (est.) — confirm on IEEE PES / ISGT ME site"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "dicon27",
+   "name": "IEEE DICON 2027 — Delhi Section Conference",
+   "org": "IEEE Delhi Section",
+   "type": "conference",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Gurugram (hybrid)",
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "dateText": "23–24 Apr 2027 (hybrid)",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present a paper at the IEEE Delhi Section conference — power, electronics, signals, communications.",
+   "desc": "IEEE Delhi Section conference (hybrid) — electrical, electronics & computing research with IEEE technical sponsorship. Student-friendly; papers to IEEE Xplore.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://www.dicon2027.com",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2026-12-21",
+     "txt": "Paper deadline extended to 21 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "yuvayodha27",
+   "name": "Yuva Yodha Energy Tech Hackathon — Schneider Electric",
+   "org": "Schneider Electric",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Online + finals",
+   "start": null,
+   "end": null,
+   "dateText": "Grid Challenge ~Jan 2027",
+   "year": "2027",
+   "free": true,
+   "field": "electrical",
+   "what": "Build energy & grid-reliability solutions as a student team; mentorship + SE Ventures opportunities.",
+   "desc": "National student energy-tech hackathon by Schneider Electric — sustainability & grid-reliability tracks, ~₹45 lakh in prizes. Open to students across India.",
+   "fee": "FREE",
+   "url": "https://www.yuvayodhatech.com",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Grid Challenge ~Jan 2027 — register on yuvayodhatech.com"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "hackieee27",
+   "name": "HackIEEE 2027 — Nirma University",
+   "org": "IEEE Computer Society, Nirma University",
+   "type": "hackathon",
+   "region": "india",
+   "flag": "🇮🇳",
+   "country": "India",
+   "city": "Online",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "dateText": "~2 Jan 2027 (online)",
+   "year": "2027",
+   "free": true,
+   "field": "software",
+   "what": "Build a project in a 48-hour online hackathon; open to students across India.",
+   "desc": "48-hour online hackathon run by the IEEE Computer Society student branch at Nirma University. Open to student hackers.",
+   "fee": "FREE",
+   "url": "https://hack.ieeenirma.org",
+   "deadlines": [
+    {
+     "t": "Register",
+     "txt": "Register via hack.ieeenirma.org"
+    }
+   ],
+   "est": true
+  },
+  {
+   "id": "apec27",
+   "name": "IEEE APEC 2027 — Applied Power Electronics Conference",
+   "org": "IEEE PELS / PSMA",
+   "type": "conference",
+   "region": "americas",
+   "flag": "🇺🇸",
+   "country": "USA",
+   "city": "New Orleans, LA",
+   "start": "2027-03-07",
+   "end": "2027-03-11",
+   "dateText": "7–11 Mar 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Present an accepted paper or join the student programme at the premier power-electronics conference.",
+   "desc": "IEEE Applied Power Electronics Conference & Exposition — converters, motor drives, magnetics, wide-bandgap devices. Strong student & young-professional programme.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://apec-conf.org",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Digest / presentation calls ~mid-2026 for 2027 — see apec-conf.org"
+    }
+   ]
+  },
+  {
+   "id": "iscas27",
+   "name": "IEEE ISCAS 2027 — Circuits & Systems",
+   "org": "IEEE Circuits & Systems Society",
+   "type": "conference",
+   "region": "europe",
+   "flag": "🇫🇷",
+   "country": "France",
+   "city": "Bordeaux",
+   "start": "2027-06-06",
+   "end": "2027-06-09",
+   "dateText": "6–9 Jun 2027",
+   "year": "2027",
+   "free": false,
+   "field": "electrical",
+   "what": "Submit / present a paper; enter the student design contest at the flagship circuits-&-systems symposium.",
+   "desc": "IEEE International Symposium on Circuits and Systems at the Palais des Congrès, Bordeaux — analog/digital/mixed-signal, VLSI, biomedical circuits, AI hardware. Student design competitions.",
+   "fee": "Delegate; IEEE student rates",
+   "url": "https://ieee-cas.org/event/conference/2027-ieee-international-symposium-circuits-and-systems",
+   "deadlines": [
+    {
+     "t": "Watch",
+     "txt": "Paper deadline ~Oct 2026 for 2027 — confirm on the ISCAS 2027 site"
+    }
+   ]
+  },
+  {
+   "id": "stm32cube27",
+   "name": "STM32Cube Innovation Challenge 2027",
+   "org": "STMicroelectronics + Elektor",
+   "type": "competition",
+   "region": "global",
+   "flag": "🌐",
+   "country": "Global (online)",
+   "city": "Online → finals at embedded world, Nuremberg",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "dateText": "Submit by 14 Feb 2027 (online)",
+   "year": "2027",
+   "free": true,
+   "field": "electrical",
+   "what": "Build an embedded project on STM32C5 microcontrollers and submit online; free dev boards for eligible entrants.",
+   "desc": "Global hardware design challenge from STMicroelectronics & Elektor — build with STM32C5 MCUs, submit via Elektor Labs. Prizes €2,500 / €1,500 / €1,000; winners announced at embedded world, Nuremberg.",
+   "fee": "FREE (dev boards for eligible entrants)",
+   "url": "https://www.elektormagazine.com/STM32Cube-innovation-challenge",
+   "deadlines": [
+    {
+     "t": "Submit",
+     "d": "2027-02-14",
+     "txt": "Project submission deadline 14 Feb 2027"
+    }
+   ]
   }
  ]
 }
