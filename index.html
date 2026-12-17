@@ -316,43 +316,37 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
 .ck-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;align-items:center}
 .ck-f{background:var(--panel);border:1px solid var(--line);color:var(--mu2);border-radius:20px;padding:5px 12px;font-size:11.5px;cursor:pointer}
 .ck-f.on{border-color:var(--goldln);color:var(--gold2)}
-/* ── Supervision vault-breach FX (hand-built SVG) ── */
-#supFx{position:fixed;inset:0;z-index:6000;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 36%,#0d1a30 0%,#060c18 55%,#02050b 100%);font-family:ui-monospace,Menlo,Consolas,monospace}
+/* ── Supervision "system breach" FX ── */
+#supFx{position:fixed;inset:0;z-index:6000;display:none;align-items:center;justify-content:center;overflow:hidden;background:#010703;font-family:ui-monospace,Menlo,Consolas,monospace}
 #supFx.on{display:flex}
-#supFx.out{animation:supfade .6s ease forwards}
+#supFx.out{animation:supfade .55s ease forwards}
 @keyframes supfade{to{opacity:0;visibility:hidden}}
-#supFx::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;pointer-events:none;z-index:5}
-#supFx::after{content:"";position:absolute;width:185vmax;height:185vmax;left:50%;top:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(90,200,255,.09),transparent 20%);animation:suprad 3.6s linear infinite;pointer-events:none;z-index:1}
-@keyframes suprad{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.supfx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.13;color:#4fe08a;font:11px/1.35 ui-monospace,monospace;letter-spacing:1px}
+#supFx::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.supfx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.2;color:#2fe06a;font:12px/1.4 ui-monospace,monospace;letter-spacing:2px}
 .supfx-rain span{position:absolute;top:0;white-space:pre;animation:suprain linear infinite}
 @keyframes suprain{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-.supfx-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 44%,rgba(190,230,255,.95),rgba(190,230,255,.15) 32%,transparent 60%)}
-.supfx-flash.go{animation:supflash .8s ease-out}
-@keyframes supflash{0%{opacity:0}20%{opacity:.95}100%{opacity:0}}
-.supfx-wrap{position:relative;z-index:3;width:min(560px,94vw);text-align:center}
-.supvault{width:320px;height:320px;margin:0 auto 6px;display:block;filter:drop-shadow(0 22px 50px rgba(0,0,0,.72))}
-.sv-glow{animation:supglow 2.4s ease-in-out infinite}
-@keyframes supglow{0%,100%{opacity:.4}50%{opacity:.72}}
-.sv-door{transform-origin:40px 160px;transition:transform 1.15s cubic-bezier(.66,.02,.3,1),filter .9s}
-.supvault.open .sv-door{transform:scaleX(.08);filter:brightness(1.25)}
-.sv-wheel{transform-origin:160px 160px;transition:transform 1.6s cubic-bezier(.4,.04,.2,1)}
-.supvault.unlocking .sv-wheel{transform:rotate(-500deg)}
-.sv-ring{transform-origin:160px 160px;transition:transform 1.6s cubic-bezier(.4,.04,.2,1)}
-.supvault.unlocking .sv-ring{transform:rotate(22deg)}
-.sv-bolts{transform-origin:160px 160px;transition:transform .6s cubic-bezier(.5,0,.35,1)}
-.supvault.unlocking .sv-bolts{transform:scale(.82)}
-.sv-sheen{transform-origin:160px 160px;animation:supsheen 6.5s linear infinite;mix-blend-mode:screen;opacity:.5}
-@keyframes supsheen{to{transform:rotate(360deg)}}
-.supfx-bar{position:relative;height:8px;border-radius:5px;background:rgba(255,255,255,.07);border:1px solid rgba(90,200,255,.3);overflow:hidden;margin:0 auto;max-width:380px}
-.supfx-bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#1f6f9c,#5ec8ff,#bfeaff);box-shadow:0 0 14px rgba(94,200,255,.75)}
-.supfx-pct{margin-top:6px;font-size:12px;letter-spacing:.16em;color:#9fdcff}
-.supfx-log{margin-top:12px;font:12.5px/1.75 ui-monospace,monospace;color:#86e6a2;text-align:left;min-height:104px;text-shadow:0 0 8px rgba(80,220,120,.35)}
-.supfx-log b{color:#eafff0}
-.supfx-status{margin-top:12px;font:800 16px/1.3 system-ui,sans-serif;letter-spacing:.18em;color:#5ec8ff;text-transform:uppercase;min-height:22px}
-.supfx-status.granted{color:#5ff0a0;text-shadow:0 0 22px rgba(95,240,160,.6);border:1px solid rgba(95,240,160,.5);border-radius:8px;padding:8px 16px;display:inline-block;animation:supstamp .5s cubic-bezier(.2,1.5,.4,1)}
-@keyframes supstamp{0%{transform:scale(1.6) rotate(-3deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-@media(prefers-reduced-motion:reduce){.sv-door,.sv-wheel,.sv-ring,.sv-bolts,.sv-sheen,.sv-glow,#supFx::after,.supfx-rain span{transition:none!important;animation:none!important}}
+.hk-scan{position:absolute;left:0;right:0;height:130px;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(80,255,120,.08),transparent);animation:hkscan 3.2s linear infinite}
+@keyframes hkscan{0%{top:-130px}100%{top:100%}}
+.hk-wrap{position:relative;z-index:3;width:min(680px,94vw);text-align:center}
+.hk-term{height:232px;overflow:hidden;text-align:left;font:12.5px/1.62 ui-monospace,Menlo,Consolas,monospace;color:#5dff8f;text-shadow:0 0 6px rgba(70,255,120,.4);background:rgba(0,22,9,.4);border:1px solid rgba(80,255,120,.28);border-radius:8px;padding:14px 16px;white-space:pre-wrap;box-shadow:inset 0 0 40px rgba(20,120,50,.25)}
+.hk-term b{color:#eafff0}
+.hk-term .w{color:#ff5a5a}
+.hk-load{margin-top:14px}
+.hk-loadlbl{font:700 13px/1 ui-monospace,monospace;color:#7dff9f;letter-spacing:.22em;margin-bottom:8px}
+.supfx-bar{position:relative;height:10px;border-radius:3px;background:rgba(0,40,15,.5);border:1px solid rgba(80,255,120,.35);overflow:hidden;margin:0 auto;max-width:420px}
+.supfx-bar i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,#39ff88 0 10px,#1c9c4f 10px 14px);box-shadow:0 0 12px rgba(70,255,120,.7)}
+.supfx-pct{margin-top:6px;font-size:12px;letter-spacing:.16em;color:#9dffc0}
+.hk-hacked{position:relative;display:inline-block;font:900 clamp(30px,8vw,62px)/1 system-ui,Arial,sans-serif;letter-spacing:.06em;color:#ff2b2b;text-shadow:0 0 20px rgba(255,40,40,.7);opacity:0;margin-top:16px}
+.hk-hacked::before,.hk-hacked::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;opacity:.85}
+.hk-hacked.go{animation:hkin .2s ease forwards,hkflick 1.4s linear .2s infinite}
+.hk-hacked.go::before{color:#00e6ff;animation:hkg1 .35s steps(2) infinite}
+.hk-hacked.go::after{color:#ff00d0;animation:hkg2 .45s steps(2) infinite}
+@keyframes hkin{to{opacity:1}}
+@keyframes hkg1{0%{clip-path:inset(0 0 72% 0);transform:translate(-3px,-1px)}50%{clip-path:inset(42% 0 20% 0);transform:translate(3px,1px)}100%{clip-path:inset(82% 0 0 0);transform:translate(-2px,2px)}}
+@keyframes hkg2{0%{clip-path:inset(22% 0 52% 0);transform:translate(3px,1px)}50%{clip-path:inset(62% 0 8% 0);transform:translate(-3px,-1px)}100%{clip-path:inset(8% 0 72% 0);transform:translate(2px,-2px)}}
+@keyframes hkflick{0%,91%,100%{opacity:1}92%{opacity:.35}94%{opacity:1}97%{opacity:.6}98%{opacity:1}}
+.supfx-status{margin-top:12px;font:800 15px/1.3 system-ui,sans-serif;letter-spacing:.18em;color:#5dff8f;text-transform:uppercase;min-height:20px}
+@media(prefers-reduced-motion:reduce){.supfx-rain span,.hk-scan,.hk-hacked.go,.hk-hacked.go::before,.hk-hacked.go::after{animation:none!important}.hk-hacked{opacity:1}}
 </style>
 </head>
 <body>
@@ -600,6 +594,10 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
       <div class="ck-stats" id="ckStats"></div>
       <div class="sect-h" style="margin-top:6px"><h2 style="font-size:15px">By user</h2></div>
       <div id="ckUsers"></div>
+      <div class="sect-h" style="margin-top:10px"><h2 style="font-size:15px">📄 Conferences / competitions opened</h2><span class="sub">which event each user opened</span></div>
+      <div class="sup-feed" id="ckOpened"></div>
+      <div class="sect-h" style="margin-top:10px"><h2 style="font-size:15px">⭐ Shortlisted</h2><span class="sub">which event each user shortlisted / tracked</span></div>
+      <div class="sup-feed" id="ckShort"></div>
       <div class="sect-h" style="margin-top:10px"><h2 style="font-size:15px">Activity stream</h2><span class="sub">every action · newest first</span><button class="abtn" id="ckRefresh" style="margin-left:auto">⟳ Refresh</button></div>
       <div class="ck-filters" id="ckFilters"></div>
       <div class="sup-feed" id="ckFeed"></div>
@@ -711,64 +709,16 @@ body.gated .navbar,body.gated .wrap{filter:blur(5px);pointer-events:none;user-se
 <!-- Supervision vault-breach overlay -->
 <div id="supFx">
   <div class="supfx-rain" id="supRain"></div>
-  <div class="supfx-flash"></div>
-  <div class="supfx-wrap">
-    <svg id="supVault" class="supvault" viewBox="0 0 320 320" aria-hidden="true">
-      <defs>
-        <radialGradient id="svSteel" cx="40%" cy="30%" r="82%"><stop offset="0" stop-color="#b3bdcb"/><stop offset=".4" stop-color="#5b6675"/><stop offset=".76" stop-color="#333d4a"/><stop offset="1" stop-color="#1a2330"/></radialGradient>
-        <radialGradient id="svDisc" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#6b7686"/><stop offset=".7" stop-color="#2b343f"/><stop offset="1" stop-color="#161d27"/></radialGradient>
-        <linearGradient id="svFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6572"/><stop offset=".5" stop-color="#2c3542"/><stop offset="1" stop-color="#0b0f16"/></linearGradient>
-        <linearGradient id="svMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e9f0"/><stop offset=".5" stop-color="#a8b2bf"/><stop offset="1" stop-color="#5a6573"/></linearGradient>
-        <radialGradient id="svHub" cx="42%" cy="34%" r="72%"><stop offset="0" stop-color="#ffe8b0"/><stop offset=".45" stop-color="#d6a94f"/><stop offset="1" stop-color="#6f531f"/></radialGradient>
-        <radialGradient id="svInt" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#eaf6ff"/><stop offset=".3" stop-color="rgba(150,210,255,.6)"/><stop offset=".7" stop-color="rgba(95,240,160,.2)"/><stop offset="1" stop-color="transparent"/></radialGradient>
-        <linearGradient id="svSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="transparent"/><stop offset=".5" stop-color="rgba(255,255,255,.4)"/><stop offset="1" stop-color="transparent"/></linearGradient>
-        <filter id="svGrain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="ga"><feFuncA type="linear" slope="0.1" intercept="0"/></feComponentTransfer><feComposite in="ga" in2="SourceGraphic" operator="in" result="grain"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge></filter>
-        <clipPath id="svClip"><circle cx="160" cy="160" r="124"/></clipPath>
-      </defs>
-      <circle class="sv-glow" cx="160" cy="160" r="150" fill="url(#svInt)"/>
-      <circle cx="160" cy="160" r="156" fill="url(#svFrame)"/>
-      <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
-      <circle cx="160" cy="160" r="132" fill="#060b14"/>
-      <g class="sv-ring" fill="url(#svFrame)" stroke="#0a0e15" stroke-width="1">
-        <rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(0 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(36 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(72 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(108 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(144 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(180 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(216 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(252 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(288 160 160)"/><rect x="154" y="18" width="12" height="18" rx="2" transform="rotate(324 160 160)"/>
-      </g>
-      <g class="sv-door">
-        <circle cx="160" cy="160" r="124" fill="url(#svSteel)" stroke="#0c121b" stroke-width="2" filter="url(#svGrain)"/>
-        <circle cx="160" cy="160" r="116" fill="none" stroke="rgba(180,190,205,.3)" stroke-width="1.5"/>
-        <circle cx="160" cy="160" r="104" fill="none" stroke="rgba(8,12,20,.5)" stroke-width="3"/>
-        <circle cx="160" cy="160" r="86" fill="none" stroke="rgba(180,190,205,.22)" stroke-width="1.5"/>
-        <circle cx="160" cy="160" r="70" fill="url(#svDisc)" stroke="rgba(180,190,205,.25)" stroke-width="1.5"/>
-        <g fill="url(#svMetal)" stroke="#0c121b" stroke-width=".5">
-          <circle cx="160" cy="42" r="2.6" transform="rotate(0 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(22.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(45 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(67.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(90 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(112.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(135 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(157.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(180 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(202.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(225 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(247.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(270 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(292.5 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(315 160 160)"/><circle cx="160" cy="42" r="2.6" transform="rotate(337.5 160 160)"/>
-        </g>
-        <text x="160" y="250" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="rgba(180,190,205,.5)" letter-spacing="2">HELM · SECURE MONITORING</text>
-        <g class="sv-sheen" clip-path="url(#svClip)"><rect x="34" y="146" width="252" height="26" fill="url(#svSheen)"/></g>
-        <g class="sv-bolts" fill="url(#svMetal)" stroke="#0c121b" stroke-width="1.2">
-          <g transform="rotate(0 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(45 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(90 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(135 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(180 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(225 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(270 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-          <g transform="rotate(315 160 160)"><circle cx="160" cy="54" r="9"/><circle cx="160" cy="54" r="3.4" fill="#2a3340"/></g>
-        </g>
-        <g class="sv-wheel">
-          <circle cx="160" cy="160" r="60" fill="none" stroke="url(#svMetal)" stroke-width="12"/>
-          <circle cx="160" cy="160" r="60" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-          <g stroke="url(#svMetal)" stroke-width="10" stroke-linecap="round">
-            <line x1="160" y1="160" x2="160" y2="104" transform="rotate(0 160 160)"/><line x1="160" y1="160" x2="160" y2="104" transform="rotate(72 160 160)"/><line x1="160" y1="160" x2="160" y2="104" transform="rotate(144 160 160)"/><line x1="160" y1="160" x2="160" y2="104" transform="rotate(216 160 160)"/><line x1="160" y1="160" x2="160" y2="104" transform="rotate(288 160 160)"/>
-          </g>
-          <circle cx="160" cy="160" r="24" fill="url(#svHub)" stroke="#5a4418" stroke-width="2.5"/>
-          <circle cx="160" cy="150" r="2.2" fill="#5a4418"/><circle cx="151" cy="166" r="2.2" fill="#5a4418"/><circle cx="169" cy="166" r="2.2" fill="#5a4418"/>
-          <circle cx="160" cy="160" r="7" fill="#3a2c12"/>
-        </g>
-      </g>
-    </svg>
-    <div class="supfx-bar"><i id="supFxFill"></i></div>
-    <div class="supfx-pct" id="supFxPct">0%</div>
-    <div class="supfx-log" id="supFxLog"></div>
-    <div class="supfx-status" id="supFxStatus">SUPERVISOR CODE ACCEPTED</div>
+  <div class="hk-scan"></div>
+  <div class="hk-wrap">
+    <div class="hk-term" id="hkTerm"></div>
+    <div class="hk-load">
+      <div class="hk-loadlbl">LOADING</div>
+      <div class="supfx-bar"><i id="supFxFill"></i></div>
+      <div class="supfx-pct" id="supFxPct">0%</div>
+    </div>
+    <div class="hk-hacked" id="hkHacked" data-text="SYSTEM HACKED">SYSTEM HACKED</div>
+    <div class="supfx-status" id="supFxStatus"></div>
   </div>
 </div>
 
@@ -1590,29 +1540,24 @@ function renderElec(){
   fill("#elecGlobalGrid",sortByDate(el.filter(e=>e.region!=="gcc"&&e.region!=="india")));
 }
 function hookViewUrl(){try{const u=new URL(CG_WEBHOOK);if(/webhook\.site$/.test(u.hostname)){const id=u.pathname.replace(/^\//,"").split("/")[0];return u.origin+"/#!/view/"+id;}}catch(_){}return CG_WEBHOOK;}
-function supHex(n){let s="";for(let k=0;k<n;k++)s+="0123456789ABCDEF"[Math.random()*16|0];return s;}
-function supRainInit(){const r=$("#supRain");if(!r||r.dataset.ready)return;r.dataset.ready="1";for(let c=0;c<5;c++){const s=document.createElement("span");let t="";for(let l=0;l<60;l++)t+=supHex(2)+" "+supHex(2)+"\n";s.textContent=t+t;s.style.left=(4+c*20)+"%";s.style.animationDuration=(7+Math.random()*7).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*8).toFixed(1)+"s";r.appendChild(s);}}
+function supRainInit(){const r=$("#supRain");if(!r||r.dataset.ready)return;r.dataset.ready="1";for(let c=0;c<13;c++){const s=document.createElement("span");let t="";for(let l=0;l<70;l++)t+=(Math.random()<.5?"0":"1")+(Math.random()<.5?"0":"1")+"\n";s.textContent=t+t;s.style.left=(c*7.8)+"%";s.style.animationDuration=(5+Math.random()*7).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*8).toFixed(1)+"s";r.appendChild(s);}}
 function playSupFx(done){
-  const fx=$("#supFx"),v=$("#supVault"),log=$("#supFxLog"),st=$("#supFxStatus"),fill=$("#supFxFill"),pct=$("#supFxPct"),flash=fx&&fx.querySelector(".supfx-flash");
+  const fx=$("#supFx"),term=$("#hkTerm"),st=$("#supFxStatus"),fill=$("#supFxFill"),pct=$("#supFxPct"),hacked=$("#hkHacked");
   if(!fx){done&&done();return;}
   supRainInit();
   const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  log.innerHTML="";fill.style.width="0%";pct.textContent="0%";if(flash)flash.classList.remove("go");
-  v.classList.remove("unlocking","open");st.className="supfx-status";st.textContent="SUPERVISOR CODE ACCEPTED";
+  term.innerHTML="";fill.style.width="0%";pct.textContent="0%";st.textContent="";hacked.classList.remove("go");
   fx.classList.remove("out");fx.classList.add("on");
-  if(reduce){st.textContent="Vault open";setTimeout(()=>{fx.classList.remove("on");done&&done();},500);return;}
-  const lines=["› supervisor key 0x"+supHex(10)+" … <b>AUTHORISED</b>","› mounting monitoring vault …","› decrypting audit ledger  AES-256 …","› boltwork sequence … <b>RELEASED</b>"];
+  if(reduce){hacked.classList.add("go");st.textContent="Access granted";setTimeout(()=>{fx.classList.remove("on");done&&done();},700);return;}
+  const H=()=>{let s="";for(let k=0;k<8;k++)s+="0123456789ABCDEF"[Math.random()*16|0];return s;};
+  const lines=["root@helm:~# ./breach --target supervision","[*] decrypting AES-256 payload ............. <b>100%</b>","[*] nmap -sV 192.168.1.101","    PORT    STATE  SERVICE  VERSION","    22/tcp  open   ssh      OpenSSH 8.2","    443/tcp open   https    nginx 1.25","[+] exploiting auth database 0x"+H()+" ...","    { user: root | pass: ************ }  <b>OK</b>","[*] downloading confidential files ...","    transfer 4.2 MB/s  ############  <b>100%</b>","[+] bypassing firewall ...................  <b>DONE</b>","<span class='w'>[!] ACCESS TO SYSTEM GRANTED</span>"];
   let i=0;
-  const addLine=()=>{ if(i<lines.length){log.innerHTML+=(i?"<br>":"")+lines[i];i++;setTimeout(addLine,420);} else decrypt(); };
-  function decrypt(){ st.textContent="DECRYPTING AUDIT LEDGER"; let p=0;
-    const t=setInterval(()=>{ p+=(100-p)*0.13+1.4; if(p>=100){p=100;clearInterval(t);breach();} fill.style.width=p.toFixed(0)+"%";pct.textContent=p.toFixed(0)+"%"; },55); }
-  function breach(){
-    st.textContent="DISENGAGING BOLTWORK"; v.classList.add("unlocking");
-    setTimeout(()=>{ st.textContent="OPENING VAULT"; v.classList.add("open"); if(flash)flash.classList.add("go"); },1000);
-    setTimeout(()=>{ st.innerHTML="✓ MONITORING VAULT OPEN"; st.className="supfx-status granted"; },1850);
-    setTimeout(()=>{ fx.classList.add("out"); setTimeout(()=>{fx.classList.remove("on","out");done&&done();},600); },2850);
+  const type=()=>{ if(i<lines.length){ term.innerHTML+=(i?"\n":"")+lines[i]; term.scrollTop=term.scrollHeight; i++; const p=Math.round(i/lines.length*100); fill.style.width=p+"%"; pct.textContent=p+"%"; st.textContent=i<lines.length?"BREACHING…":"PAYLOAD DELIVERED"; setTimeout(type,225);} else finish(); };
+  function finish(){
+    setTimeout(()=>{ hacked.classList.add("go"); st.textContent="ACCESS GRANTED"; },280);
+    setTimeout(()=>{ fx.classList.add("out"); setTimeout(()=>{fx.classList.remove("on","out");done&&done();},560); },2200);
   }
-  setTimeout(addLine,320);
+  setTimeout(type,260);
 }
 function renderSuper(){
   const lock=$("#supLock"),body=$("#supBody");if(!lock||!body)return;
@@ -1632,6 +1577,9 @@ function renderCockpit(){
   $("#ckStats").innerHTML=tiles.map(t=>`<div class="ck-tile"><div class="n">${t[1]}</div><div class="l">${t[0]}</div></div>`).join("");
   const users={};log.forEach(d=>{if(d.denied||!d.user)return;const x=users[d.user]=users[d.user]||{logins:0,opened:0,short:0,actions:0,last:d.when};if(isLogin(d))x.logins++;else x.actions++;if(d.action==="opened event")x.opened++;if(d.action==="tracked event")x.short++;});
   $("#ckUsers").innerHTML=Object.keys(users).map(u=>{const x=users[u];return `<div class="ck-urow"><div><span class="u">${u}</span><div class="dv">last seen ${new Date(x.last).toLocaleString()}</div></div><div class="ck-ucnt">${x.logins} logins · ${x.opened} opened · ${x.short} shortlisted · ${x.actions} actions</div></div>`;}).join("")||'<div style="padding:12px;color:var(--mu)">No users recorded on this device.</div>';
+  const listRows=(arr,empty)=>arr.map(d=>`<div class="sup-row"><div><span class="u">${d.user||"?"}</span> · <b style="color:var(--tx)">${d.detail||"?"}</b><div class="dv">${prettyDevice(d)}</div></div><div class="tm">${new Date(d.when).toLocaleString()}</div></div>`).join("")||('<div style="padding:12px;color:var(--mu)">'+empty+'</div>');
+  $("#ckOpened").innerHTML=listRows(log.filter(d=>d.action==="opened event"),"No conferences / competitions opened yet.");
+  $("#ckShort").innerHTML=listRows(log.filter(d=>d.action==="tracked event"),"Nothing shortlisted yet.");
   const unames=[...new Set(log.filter(d=>!d.denied&&d.user).map(d=>d.user))];
   if(ckFilter!=="all"&&ckFilter!=="denied"&&!unames.includes(ckFilter))ckFilter="all";
   $("#ckFilters").innerHTML=["all",...unames,"denied"].map(f=>`<button class="ck-f${ckFilter===f?" on":""}" data-f="${f}">${f==="all"?"All":f==="denied"?"⛔ Denied":f}</button>`).join("");
